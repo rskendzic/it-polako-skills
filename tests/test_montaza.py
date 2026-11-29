@@ -115,3 +115,17 @@ class MontazaObjavaTests(unittest.TestCase):
         self.assertIn("## Izvoz za objavu", hlg)
         self.assertIn("lut3d=pregled.cube", hlg)
         self.assertIn("bt709", hlg)
+
+
+class MontazaB16Tests(unittest.TestCase):
+    def test_skill_keeps_b16_lessons(self) -> None:
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for fragment in ("nikad ne prekrivaju lice", "prazne podloge", "zamenskom izgledu"):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, text)
+        kvalitet = (SKILL / "references" / "kvalitet-grafike.md").read_text(encoding="utf-8")
+        self.assertIn("prazna podloga", kvalitet)
+        ekran = (SKILL / "references" / "snimak-ekrana.md").read_text(encoding="utf-8")
+        self.assertIn("CAP_PROP_POS_MSEC", ekran)
+        okruzenje = (SKILL / "references" / "ograniceno-okruzenje.md").read_text(encoding="utf-8")
+        self.assertIn("/v1/audio/transcriptions", okruzenje)
