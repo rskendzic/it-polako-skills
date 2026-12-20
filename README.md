@@ -75,6 +75,13 @@ npx --yes skills@1.5.26 add rskendzic/it-polako-skills \
   --yes
 ```
 
+Gemini CLI instalira samostalni skill direktno iz repoa:
+
+```bash
+gemini skills install https://github.com/rskendzic/it-polako-skills.git \
+  --path samostalni-skillovi/postavi-drugi-mozak
+```
+
 Za Claude Code zamenite `codex` sa `claude-code`, a za finansijski presek ili drugi mozak `it-polako-montaza` sa `mesecni-finansijski-presek` ili `postavi-drugi-mozak`.
 
 Ručno, kopiranjem foldera u lične skillove Claude Code-a:
@@ -239,11 +246,11 @@ Skriptovi koriste samo standardnu biblioteku. Za config u YAML-u potreban je PyY
 
 Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda računar (operativni sistem, postojeći vault, instalirane servise za sinhronizaciju), pa postavi najviše pet pitanja, jedno po jedno, sa predlogom odgovora. Zatim napravi:
 
-- `AGENTS.md` sa pravilima za svakog agenta: gde šta ide, imena beleški, svojstva, linkovi, pretraga i šta sme sam, a za šta pita;
-- `Home.md` kao ulaz, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
+- `AGENTS.md` sa pravilima za svakog agenta: gde šta ide, imena beleški, svojstva, linkovi, pretraga i šta sme sam, a za šta pita. `CLAUDE.md` i `GEMINI.md` samo upućuju na njega, pa Claude Code, Codex, Cursor, Gemini CLI i Antigravity čitaju ista pravila;
+- `Home.md` kao ulaz, sa aktivnim projektima i skoro dodatim beleškama koje održava agent, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
 - foldere po poreklu beleške (`Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/`), ne po temi. Tema i vrsta su u svojstvima.
 
-Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
+Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion: prikazi po kategorijama rade samo u njemu, a bez njega je pregled `Home.md`. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
 
 Struktura je po uzoru na [kepano-obsidian](https://github.com/kepano/kepano-obsidian) (MIT); šabloni i pravila su napisani iznova, na srpskom.
 
@@ -335,7 +342,7 @@ it-polako-skills/
 │   └── postavi-drugi-mozak/
 │       ├── SKILL.md                 # kanonsko ponašanje
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│       ├── assets/vault/            # AGENTS.md, Home, kategorije, šabloni, Obsidian podešavanja
+│       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, kategorije, šabloni, Obsidian podešavanja
 │       └── references/              # sinhronizacija: putanje, dostupnost van mreže, verzije, sukobi
 ├── examples/                        # samo sintetički primeri
 ├── evals/                           # obavezna i zabranjena ponašanja

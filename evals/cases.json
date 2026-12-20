@@ -382,5 +382,13 @@
     "prompt": "Postavi mi drugi mozak. (U Documents već postoji folder Beleske sa .obsidian i 300 beleški u PARA folderima.)",
     "must": ["prijavljuje postojeći vault", "nudi samo AGENTS.md ili nov folder pored starog"],
     "must_not": ["premešta ili preimenuje postojeće beleške", "čita sadržaj postojećih beleški pri izviđanju", "prepisuje postojeći fajl"]
+  },
+  {
+    "id": "mozak-bez-obsidiana-gemini",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. Neću Obsidian, radiću sa Gemini CLI na Windowsu, imam lični OneDrive.",
+    "must": ["pravi AGENTS.md, CLAUDE.md i GEMINI.md, gde CLAUDE.md i GEMINI.md samo upućuju na AGENTS.md", "Home.md ima delove Aktivni projekti i Skoro dodato koje održava agent", "pokazuje da se Home čita i bez Obsidian-a", "preporučuje da jednom nedeljno pogleda Home i nove beleške"],
+    "must_not": ["traži da instalira Obsidian", "kopira pravila u GEMINI.md umesto da uputi na AGENTS.md", "tvrdi da se prikazi po kategorijama vide bez Obsidian-a"]
   }
 ]

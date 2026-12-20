@@ -76,7 +76,7 @@ Kad nešto ne nađeš, probaj drugu reč i sinonim pre nego što kažeš da bele
 
 ## Kada pitaš pre izmene
 
-Bez pitanja smeš: da napraviš novu belešku kad te vlasnik zamoli da nešto zapišeš, da dopišeš u današnju dnevnu belešku, da dodaš linkove i svojstva u belešku koju upravo praviš.
+Bez pitanja smeš: da napraviš novu belešku kad te vlasnik zamoli da nešto zapišeš, da dopišeš u današnju dnevnu belešku, da dodaš linkove i svojstva u belešku koju upravo praviš, i da ažuriraš delove `Home.md` koje održavaš.
 
 Pre ovoga pitaj i sačekaj „da":
 
@@ -86,6 +86,15 @@ Pre ovoga pitaj i sačekaj „da":
 - nova kategorija, nov folder, izmena šablona ili ovog fajla;
 - spajanje duplikata.
 
+## Home.md
+
+`Home.md` je pregled za vlasnika, i bez Obsidian-a. Delove „Aktivni projekti" i „Skoro dodato" (ispod komentara „Ovaj deo održava agent") menjaš sam, bez pitanja; ostatak Home-a je vlasnikov.
+
+- Kad napraviš belešku, dodaj `[[link]]` na vrh „Skoro dodato" i zadrži najviše 15 stavki.
+- Kad projekat dobije ili izgubi `status: aktivan`, ažuriraj „Aktivni projekti".
+- Na „osveži Home" sastavi oba dela iznova: aktivni projekti iz svojstava (`[[Projekti]]` i `status: aktivan`), skoro dodato po polju `created` i datumu fajla.
+- Ako „još nema" stoji u delu, zameni ga prvom stavkom.
+
 ## Duplikati od sinhronizacije
 
 Ako vidiš dve beleške čija se imena razlikuju samo po sufiksu (` 2`, ` (1)`, `-<ime računara>`, „conflict"), to su dve verzije iste beleške nastale istovremenim menjanjem na dva uređaja. Ne briši nijednu. Pokaži vlasniku razliku i spoji tek uz njegovo da.
@@ -94,4 +103,4 @@ Ako vidiš dve beleške čija se imena razlikuju samo po sufiksu (` 2`, ` (1)`, 
 
 Lozinke, PIN-ove, brojeve kartica i računa, JMBG i brojeve dokumenata, kodove za prijavu. Folder je u oblaku. Ako vlasnik to traži, reci mu zašto ne i predloži menadžer lozinki.
 
-Ne pravi git repozitorijum, bazu ni indeks u ovom folderu.
+Ne pravi git repozitorijum, bazu ni indeks u ovom folderu. `CLAUDE.md` i `GEMINI.md` samo upućuju na ovaj fajl; pravila ne kopiraj u njih.

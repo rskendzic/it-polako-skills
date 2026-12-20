@@ -10,7 +10,7 @@ metadata:
 
 # Postavi drugi mozak
 
-Postavljaš jednom čoveku folder sa beleškama koji on i bilo koji agent (Claude Code, Codex, Cursor i drugi) mogu da čitaju i pišu. Drugi mozak je **običan folder sa `.md` fajlovima**. Obsidian je opcioni prozor na taj folder. Nema baze, nema git-a, nema servera.
+Postavljaš jednom čoveku folder sa beleškama koji on i bilo koji agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity i drugi) mogu da čitaju i pišu. Drugi mozak je **običan folder sa `.md` fajlovima**. Obsidian je opcioni prozor na taj folder. Nema baze, nema git-a, nema servera.
 
 Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
 
@@ -25,8 +25,9 @@ Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
 ```text
 <Drugi mozak>/
 ├── AGENTS.md          pravila za svakog agenta koji radi u folderu
-├── CLAUDE.md          samo red @AGENTS.md (za Claude Code)
-├── Home.md            ulaz: šta je gde i kako se traži
+├── CLAUDE.md          upućuje na AGENTS.md (Claude Code)
+├── GEMINI.md          upućuje na AGENTS.md (Gemini CLI)
+├── Home.md            ulaz: šta je gde, aktivni projekti, skoro dodato
 ├── <beleške>.md       sve što korisnik sam piše ide u koren
 ├── Reference/         stvari iz sveta: knjige, filmovi, mesta, firme
 ├── Isecci/            tuđi tekstovi sačuvani sa interneta
@@ -47,6 +48,12 @@ Sve to postoji kao gotovi fajlovi u `assets/vault/` ovog skilla. Razreši putanj
 - **Kategorije i tagovi u množini.** Datumi uvek `YYYY-MM-DD`.
 
 Ovo je prilagođeni kepano model. Kepano u ličnom vaultu drži kategorije u korenu; ovde su u `Kategorije/` da koren ostane pregledan čoveku koji ne koristi Obsidian.
+
+### Svaki agent, sa Obsidian-om ili bez njega
+
+- **Pravila za agenta su na jednom mestu**, u `AGENTS.md`. Codex, Cursor i Antigravity ga čitaju sami. `CLAUDE.md` i `GEMINI.md` samo upućuju na njega, jer Claude Code i Gemini CLI podrazumevano traže svoj fajl. Pravila ne kopiraj u njih, da se ne raziđu.
+- **Obsidian je dodatak.** Prikazi u `Kategorije/` (Obsidian Bases) rade samo u Obsidian-u. Bez njega pregled je `Home.md`: delove „Aktivni projekti" i „Skoro dodato" održava agent, a na „osveži Home" ih ponovo sastavi iz svojstava beležaka.
+- **Agent u browseru** (Gemini, ChatGPT i slični uz Drive ili OneDrive) može da čita beleške, ali ne vodi folder. Za pisanje i održavanje treba agent na računaru.
 
 ## Postupak
 
@@ -99,10 +106,10 @@ Lokalni folder preskače ovaj korak.
 
 ### 5. Pravljenje strukture
 
-1. Kopiraj `assets/vault/` u izabrani folder, osim `.obsidian/` i `CLAUDE.md` (koraci 3 i 4). **Pravilo bez prepisivanja:** fajl koji već postoji ne diraš; preskočiš ga i to zabeležiš.
+1. Kopiraj `assets/vault/` u izabrani folder, osim `.obsidian/` (korak 3). **Pravilo bez prepisivanja:** fajl koji već postoji ne diraš; preskočiš ga i to zabeležiš.
 2. Napravi prazne foldere `Reference/`, `Isecci/`, `Dnevne/` i `Prilozi/`.
 3. Iz `.obsidian/` kopiraj samo fajlove kojih u folderu nema, i to dok Obsidian nije otvoren na tom folderu (inače ih Obsidian prepiše). U njima su samo folderi za šablone, dnevne beleške i priloge, i tipovi svojstava.
-4. `CLAUDE.md` kopiraj samo ako je agent Claude Code ili korisnik planira da ga koristi. Sadrži samo `@AGENTS.md`.
+4. `CLAUDE.md` i `GEMINI.md` kopiraj uvek, bez obzira koji si agent: čovek sutra može da pređe na drugog. Ako neki već postoji, ne diraj ga, nego proveri da li upućuje na `AGENTS.md` i reci korisniku ako ne upućuje.
 5. U `AGENTS.md` popuni polja pisana velikim slovima u `{{…}}`: ime, datum postavljanja, sinhronizaciju, putanju, OS, Obsidian da/ne. Oznake `{{date}}` u šablonima ostavi; njih popunjava Obsidian, a agent ih menja datumom kad sam pravi belešku.
 6. U `Home.md` upiši datum postavljanja.
 
@@ -113,7 +120,8 @@ Imena foldera i sistemskih fajlova su bez kvačica (`Sabloni`, `Isecci`), jer Ma
 1. Napravi `Dnevne/<danas>.md` iz šablona `Sabloni/Dan.md`.
 2. Napravi probnu belešku u korenu, nađi je pretragom (vidi [Pretraga](#pretraga)), pa je obriši. To je tvoj fajl, smeš.
 3. Kod sinhronizacije: zamoli korisnika da na drugom uređaju ili na webu servisa vidi da li se pojavila današnja dnevna beleška. Ako nema drugog uređaja, preskoči i reci to.
-4. Ako je Obsidian instaliran: neka otvori folder kao vault („Open folder as vault") i potvrdi da vidi Home.
+4. Upiši probnu dnevnu belešku u „Skoro dodato" u `Home.md`, kako AGENTS.md kaže.
+5. Ako je Obsidian instaliran: neka otvori folder kao vault („Open folder as vault") i potvrdi da vidi Home. Ako nije, otvori mu `Home.md` u običnom programu za tekst i pokaži da se sve čita i bez Obsidian-a.
 
 ### 7. Predaja
 
@@ -123,7 +131,8 @@ Kratko, ovim redom:
 2. **Kako da ti se obraća:** „zapiši…", „nađi šta sam pisao o…", „napravi belešku o sastanku sa…". Agent pre posla čita `AGENTS.md`.
 3. **Duplikati kod sukoba.** Kad se ista beleška menja na dva uređaja pre nego što se sinhronizuju, servis čuva obe verzije pod dva imena. To nije kvar. Agent ih prijavi i spoji tek uz njegovo da.
 4. **Istorija verzija** za njegov servis, jednom rečenicom (`references/sinhronizacija.md`). Za iCloud i lokalno reci otvoreno da istorije verzija nema i ponudi Time Machine (Mac) ili File History (Windows), ili Obsidian-ov dodatak „File recovery".
-5. **Šta ne ide u beleške:** lozinke, brojevi kartica i računa, JMBG, kodovi. Folder je u oblaku.
+5. **Navika:** jednom nedeljno pogleda `Home.md` (aktivni projekti i skoro dodato) i nove beleške koje je agent napravio, i ispravi ono što ne valja. Agent radi u njegovo ime, ali beleške su njegove.
+6. **Šta ne ide u beleške:** lozinke, brojevi kartica i računa, JMBG, kodovi. Folder je u oblaku.
 
 ## Postojeći vault
 
@@ -143,7 +152,7 @@ Bez vektorske baze. Beleške su tekst:
 - Po svojstvima: traži red u frontmatter-u, npr. `categories:` pa `[[Projekti]]`, ili `status: aktivan`.
 - Srpske reči imaju padeže: traži koren („sastan", „Marko"), ne celu reč.
 
-Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja.
+Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja. Za „koji su mi projekti aktivni" bez Obsidian-a traži `[[Projekti]]` pa `status: aktivan` u istim fajlovima.
 
 ## Zabranjeno
 
@@ -158,6 +167,7 @@ Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja.
 
 - Struktura postoji i nijedan postojeći fajl nije prepisan.
 - `AGENTS.md` i `Home.md` nemaju nepopunjeno polje velikim slovima u `{{…}}`.
+- `CLAUDE.md` i `GEMINI.md` postoje i upućuju na `AGENTS.md`.
 - Folder je dostupan van mreže ili je korisnik potvrdio da jeste (osim lokalno).
 - Probna beleška je nađena pretragom i obrisana.
 - Korisnik zna: gde je folder, kako se obraća agentu, šta su duplikati, ima li istoriju verzija.
