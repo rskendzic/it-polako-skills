@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "it-polako-montaza"
+SKILL = ROOT / "samostalni-skillovi" / "it-polako-montaza"
 HELPER = SKILL / "scripts" / "hlg_boje.py"
 
 

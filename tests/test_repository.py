@@ -5,12 +5,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_SKILLS = {
-    "iskristalisi-ideju",
-    "pojasni-mi",
-    "it-polako-montaza",
-    "mesecni-finansijski-presek",
-}
+PLUGIN_SKILLS = {"iskristalisi-ideju", "pojasni-mi"}
+STANDALONE_SKILLS = {"it-polako-montaza", "mesecni-finansijski-presek"}
+EXPECTED_SKILLS = PLUGIN_SKILLS | STANDALONE_SKILLS
+
+
+def skill_dir(slug: str) -> Path:
+    parent = "skills" if slug in PLUGIN_SKILLS else "samostalni-skillovi"
+    return ROOT / parent / slug
 
 
 def frontmatter(path: Path) -> dict[str, str]:
@@ -27,28 +29,35 @@ def frontmatter(path: Path) -> dict[str, str]:
 
 
 class RepositoryContractTests(unittest.TestCase):
-    def test_repository_contains_exactly_the_public_skills(self) -> None:
+    def test_plugin_contains_only_plugin_skills(self) -> None:
         found = {
             path.parent.name
             for path in (ROOT / "skills").glob("*/SKILL.md")
         }
-        self.assertEqual(found, EXPECTED_SKILLS)
+        self.assertEqual(found, PLUGIN_SKILLS)
+
+    def test_standalone_skills_live_outside_plugin(self) -> None:
+        found = {
+            path.parent.name
+            for path in (ROOT / "samostalni-skillovi").glob("*/SKILL.md")
+        }
+        self.assertEqual(found, STANDALONE_SKILLS)
 
     def test_skill_frontmatter_matches_agent_skills_spec(self) -> None:
         for slug in EXPECTED_SKILLS:
-            path = ROOT / "skills" / slug / "SKILL.md"
+            path = skill_dir(slug) / "SKILL.md"
             values = frontmatter(path)
             self.assertEqual(values.get("name"), slug)
             self.assertGreater(len(values.get("description", "")), 20)
             self.assertLessEqual(len(values["description"]), 1024)
             self.assertEqual(values.get("license"), "MIT")
 
-    def test_skill_versions_match_plugin_version(self) -> None:
+    def test_plugin_skill_versions_match_plugin_version(self) -> None:
         plugin_version = json.loads(
             (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
         )["version"]
-        for slug in EXPECTED_SKILLS:
-            text = (ROOT / "skills" / slug / "SKILL.md").read_text(encoding="utf-8")
+        for slug in PLUGIN_SKILLS:
+            text = (skill_dir(slug) / "SKILL.md").read_text(encoding="utf-8")
             with self.subTest(skill=slug):
                 self.assertIn(f'  version: "{plugin_version}"', text)
 
@@ -75,7 +84,7 @@ class RepositoryContractTests(unittest.TestCase):
 
     def test_each_skill_has_codex_metadata(self) -> None:
         for slug in EXPECTED_SKILLS:
-            metadata = ROOT / "skills" / slug / "agents" / "openai.yaml"
+            metadata = skill_dir(slug) / "agents" / "openai.yaml"
             text = metadata.read_text(encoding="utf-8")
             self.assertIn("display_name:", text)
             self.assertIn("short_description:", text)
@@ -96,13 +105,13 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("ne prolazi mehanički", text)
 
     def test_radni_nacrt_template_lives_in_skill_md(self) -> None:
-        skill_dir = ROOT / "skills" / "iskristalisi-ideju"
-        text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        directory = ROOT / "skills" / "iskristalisi-ideju"
+        text = (directory / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("## Šablon Radnog nacrta", text)
         self.assertIn("Sintetički primer", text)
         self.assertIn("Otvoreno pitanje", text)
         self.assertNotIn("references/", text)
-        self.assertFalse((skill_dir / "references").exists())
+        self.assertFalse((directory / "references").exists())
 
     def test_iskristalisi_ideju_questions_before_draft(self) -> None:
         text = (ROOT / "skills" / "iskristalisi-ideju" / "SKILL.md").read_text(
@@ -139,6 +148,10 @@ class RepositoryContractTests(unittest.TestCase):
         for fragment in required:
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, readme)
+        for slug in STANDALONE_SKILLS:
+            with self.subTest(standalone=slug):
+                self.assertNotIn(f"/it-polako-skills:{slug}", readme)
+                self.assertIn(f"samostalni-skillovi/{slug}", readme)
         self.assertNotIn("skills@latest", readme)
         self.assertIn("--from skills-ref==0.1.1", readme)
 

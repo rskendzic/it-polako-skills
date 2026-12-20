@@ -4,7 +4,7 @@ description: Zatvori prethodni mesec iz bankovnih izvoda po korisnikovom config-
 license: MIT
 metadata:
   author: IT Polako
-  version: "0.4.1"
+  version: "0.1.0"
   language: sr-Latn-RS
 ---
 
