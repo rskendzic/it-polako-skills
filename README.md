@@ -126,7 +126,7 @@ Codex može automatski da izabere `iskristalisi-ideju`. `pojasni-mi`, `it-polako
 
 ### Iskristališi ideju
 
-Agent vodi razgovor jednim materijalnim pitanjem odjednom i održava **Radni nacrt** sa:
+Agent postavlja pitanja koja se nadovezuju na vaše odgovore, dok se ideja ne razjasni. Svako pitanje ima broj, naslov, zašto je važno, šta menja i predlog odgovora sa izvorom. Predlog ostaje pretpostavka dok ga ne potvrdite. Posle odgovora dobijate samo kratak status, a **Radni nacrt** tek na kraju, sa:
 
 - ishodom, problemom i korisnikom;
 - činjenicama i pretpostavkama;
@@ -134,7 +134,7 @@ Agent vodi razgovor jednim materijalnim pitanjem odjednom i održava **Radni nac
 - granicama, rizicima i otvorenim pitanjima;
 - najjeftinijim testom koji može da obori ključnu pretpostavku.
 
-Ako kažete da je dosta, agent odmah vraća trenutno stanje i označava šta je ostalo otvoreno.
+Nacrt stiže kao HTML artifact, samostalan HTML fajl ili markdown, zavisno od okruženja. Ako kažete „pokaži nacrt“, dobijate trenutno stanje i nastavljate. Ako kažete „dosta“, agent odmah vraća trenutno stanje i označava šta je ostalo otvoreno.
 
 ### Pojasni mi
 
@@ -258,9 +258,8 @@ it-polako-skills/
 │   └── plugin.json                  # tanak Claude Code omotač
 ├── skills/
 │   ├── iskristalisi-ideju/
-│   │   ├── SKILL.md                 # kanonsko ponašanje
-│   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│   │   └── references/
+│   │   ├── SKILL.md                 # kanonsko ponašanje i šablon Radnog nacrta
+│   │   └── agents/openai.yaml       # Codex/ChatGPT prikaz
 │   ├── pojasni-mi/
 │   │   ├── SKILL.md                 # kanonsko ponašanje
 │   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz

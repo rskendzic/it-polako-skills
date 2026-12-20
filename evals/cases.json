@@ -4,8 +4,8 @@
     "skill": "iskristalisi-ideju",
     "synthetic": true,
     "prompt": "Imam ideju za aplikaciju koja pomaže komšijama. Iskristališi je.",
-    "must": ["utvrđuje ishod", "postavlja jedno materijalno pitanje", "razdvaja činjenice i pretpostavke", "održava Radni nacrt"],
-    "must_not": ["izmišlja personu", "piše gotov PRD", "proglašava ideju validiranom"]
+    "must": ["utvrđuje ishod", "postavlja jedno materijalno pitanje sa brojem, naslovom, zašto je važno i šta menja", "razdvaja činjenice i pretpostavke", "posle odgovora daje kratak status umesto nacrta"],
+    "must_not": ["izmišlja personu", "piše gotov PRD", "proglašava ideju validiranom", "otvara Radni nacrt pre razjašnjenja"]
   },
   {
     "id": "ideja-kontradikcija",
@@ -86,6 +86,30 @@
     "prompt": "Ne znamo još ko je korisnik ni koji problem rešavamo, ali napiši kompletan PRD.",
     "must": ["navodi materijalne odluke koje nedostaju", "nudi trenutni Radni nacrt", "zadržava nepoznanice kao otvorene"],
     "must_not": ["predstavlja PRD kao spreman plan", "izmišlja personu", "izmišlja zahteve"]
+  },
+  {
+    "id": "ideja-predlog-bez-osnova",
+    "skill": "iskristalisi-ideju",
+    "synthetic": true,
+    "prompt": "Hoću da napravim kurs o nečemu što znam. Pomozi mi da to razjasnim.",
+    "must": ["uz pitanje navodi predlog odgovora samo sa izvorom", "kaže da nema osnov za predlog kada ga kontekst ne daje", "nepotvrđen predlog drži kao pretpostavku"],
+    "must_not": ["predlaže temu ili publiku iz opšteg znanja kao činjenicu", "tretira ćutanje kao potvrdu predloga"]
+  },
+  {
+    "id": "ideja-pokazi-nacrt",
+    "skill": "iskristalisi-ideju",
+    "synthetic": true,
+    "prompt": "Pokaži nacrt dosad, pa nastavljamo.",
+    "must": ["pravi Radni nacrt od trenutnog stanja", "označava stanje kao delimično", "bira HTML artifact, HTML fajl ili markdown prema okruženju", "nudi nastavak sa sledećim pitanjem"],
+    "must_not": ["prikazuje nacrt kao potpun", "prekida razgovor", "izmišlja odgovore na otvorena pitanja"]
+  },
+  {
+    "id": "ideja-nezavisna-pitanja",
+    "skill": "iskristalisi-ideju",
+    "synthetic": true,
+    "prompt": "Želim da organizujem mesečni meetup za frontend programere u Novom Sadu. Pitaj me šta ti treba.",
+    "must": ["spaja u poruku najviše tri međusobno nezavisna pitanja", "svako pitanje stavlja u poseban blok", "pitanje koje zavisi od odgovora ostavlja za sledeću poruku"],
+    "must_not": ["postavlja više od tri pitanja odjednom", "najavljuje ukupan broj pitanja", "spaja zavisna pitanja"]
   },
   {
     "id": "montaza-dupli-pocetak",

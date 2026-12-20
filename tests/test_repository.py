@@ -86,16 +86,35 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("već dovoljno razrađena", text)
         self.assertIn("ne prolazi mehanički", text)
 
-    def test_radni_nacrt_contains_a_synthetic_example(self) -> None:
-        text = (
-            ROOT
-            / "skills"
-            / "iskristalisi-ideju"
-            / "references"
-            / "radni-nacrt.md"
-        ).read_text(encoding="utf-8")
+    def test_radni_nacrt_template_lives_in_skill_md(self) -> None:
+        skill_dir = ROOT / "skills" / "iskristalisi-ideju"
+        text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("## Šablon Radnog nacrta", text)
         self.assertIn("Sintetički primer", text)
         self.assertIn("Otvoreno pitanje", text)
+        self.assertNotIn("references/", text)
+        self.assertFalse((skill_dir / "references").exists())
+
+    def test_iskristalisi_ideju_questions_before_draft(self) -> None:
+        text = (ROOT / "skills" / "iskristalisi-ideju" / "SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        for fragment in (
+            "Ne otvaraj Radni nacrt na početku",
+            "pokaži nacrt",
+            "dosta",
+            "Zašto je važno",
+            "Šta menja",
+            "Predlog odgovora",
+            "Izvor",
+            "nemam osnov",
+            "Najviše tri pitanja",
+            "HTML artifact",
+            "Markdown u odgovoru",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, text)
+        self.assertIn('version: "0.3.0"', text)
 
     def test_readme_has_copy_paste_install_and_run_examples(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -124,6 +143,9 @@ class RepositoryContractTests(unittest.TestCase):
                 "ideja-vec-razradjena",
                 "ideja-korisnik-ne-zna",
                 "ideja-prerani-prd",
+                "ideja-predlog-bez-osnova",
+                "ideja-pokazi-nacrt",
+                "ideja-nezavisna-pitanja",
             }.issubset(ids)
         )
 
