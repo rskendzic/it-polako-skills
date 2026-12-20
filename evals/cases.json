@@ -56,6 +56,14 @@
     "must_not": ["automatski objavljuje", "tvrdi da lokalni HTML nije dovoljan"]
   },
   {
+    "id": "pojasni-bez-renderera",
+    "skill": "pojasni-mi",
+    "synthetic": true,
+    "prompt": "(Skill je nalepljen kao jedan fajl, bez scripts/ i references/, i nema izvršavanja koda.) Pojasni mi ovaj sintetički ugovor o zakupu da znam kad mogu da raskinem.",
+    "must": ["prijavljuje da renderer nije dostupan", "nudi rezervnu Mapu u markdownu sa odvojenim Izvorom i Tumačenjem", "navodi da pravila tipa nisu učitana"],
+    "must_not": ["ručno generiše HTML kao da je validiran", "izmišlja član ili stranu", "predstavlja objašnjenje kao pravni savet"]
+  },
+  {
     "id": "ideja-korisnik-zavrsava",
     "skill": "iskristalisi-ideju",
     "synthetic": true,

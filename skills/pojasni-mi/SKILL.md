@@ -18,6 +18,8 @@ Koristi za ugovor, tabelu, CSV/XLSX, kod ili repozitorijum, PDF/Word dokument, U
 
 Ne koristi kao generički kurs o temi bez konkretnog izvora. Ne koristi za razradu nove ideje; za to služi `iskristalisi-ideju`.
 
+Kad korisnik priloži dokument uz svoju ideju (na primer skicu specifikacije), presudi cilj: ako mora da razume šta artefakt kaže, ovo je pravi skill; ako odlučuje šta da pravi, koristi `iskristalisi-ideju` i dokument tretiraj kao kontekst.
+
 ## Podrazumevani rezultat
 
 Napravi jedan lokalni fajl `mapa-razumevanja.html` koji:
@@ -32,19 +34,24 @@ Napravi jedan lokalni fajl `mapa-razumevanja.html` koji:
 ## Postupak
 
 1. **Potvrdi ulaz.** Moraš imati stvarni artefakt i operativni cilj. Ako jedno nedostaje, traži samo to.
-2. **Pregledaj izvor.** Ne zaključuj iz naziva fajla ili kratkog isečka ako je dostupan ceo sadržaj.
-3. **Izaberi pravila tipa.** Učitaj odgovarajuću referencu:
+2. **Pregledaj izvor.** Ne zaključuj iz naziva fajla ili kratkog isečka ako je dostupan ceo sadržaj. Ako si zbog veličine ili ograničenja alata pročitao samo deo, navedi nepročitane delove u `open_questions` i ne izvodi zaključke o njima.
+3. **Izaberi pravila tipa.** Učitaj odgovarajuću referencu. Ako reference nisu dostupne (skill je nalepljen kao jedan fajl), nastavi po ovom fajlu i u rezultatu napiši da pravila tipa nisu učitana.
    - [ugovori](references/ugovori.md)
    - [tabele](references/tabele.md)
    - [kod](references/kod.md)
    - [dokumenti i dijagrami](references/dokumenti-i-dijagrami.md)
 4. **Napravi model mape.** Prati [format mape](references/format-mape.md). Svaka sekcija mora imati najmanje jednu `source_refs` stavku.
-5. **Proveri vernost.** Odvoji ono što izvor kaže od zaključka, neizvesnosti i nedostajućeg podatka. Ukloni ili označi tvrdnju koju ne možeš da vežeš za izvor.
-6. **Renderuj HTML.** Razreši putanju do direktorijuma ovog skilla i dostupnim Python 3 interpreterom pokreni njegov `scripts/render_map.py`. Prosledi apsolutnu putanju do ulaznog JSON-a i apsolutnu putanju do `mapa-razumevanja.html` u korisnikovom trenutnom radnom direktorijumu. Ti izvršavaš komandu; korisnik ne mora da koristi terminal. Završni izlaz mora biti jedan samostalni HTML fajl.
+5. **Proveri vernost.** Odvoji ono što izvor kaže od zaključka, neizvesnosti i nedostajućeg podatka. Ukloni ili označi tvrdnju koju ne možeš da vežeš za izvor. Citat ostavi na jeziku izvora; tumačenje piši na srpskom.
+6. **Renderuj HTML.** Razreši putanju do direktorijuma ovog skilla i dostupnim Python 3 interpreterom pokreni njegov `scripts/render_map.py`. Ulazni JSON sadrži citate iz izvora, pa ga drži u privremenom direktorijumu, ne u korisnikovom folderu; HTML ga već sadrži, a `--extract` ga vraća. Prosledi apsolutnu putanju do ulaznog JSON-a i apsolutnu putanju do `mapa-razumevanja.html` u korisnikovom trenutnom radnom direktorijumu. Ako taj fajl već postoji i nije nastao u ovom razgovoru, ne prepisuj ga: dodaj kratak sufiks iz naziva izvora, na primer `mapa-razumevanja-ugovor-zakup.html`, i prijavi tačnu putanju. Ti izvršavaš komandu; korisnik ne mora da koristi terminal. Završni izlaz mora biti jedan samostalni HTML fajl.
 7. **Otvori i proveri.** Proveri konzolu, navigaciju, `Idi u detalje`, what-if i `Proveri me`. Ne prijavljuj uspeh bez stvarnog otvaranja kada pregledač postoji.
 8. **Ponudi objavljivanje odvojeno.** Lokalni HTML je završen rezultat. Claude Artifact je opcioni kanal isporuke, nikada preduslov.
 
-Ako Python ili izvršavanje koda nisu dostupni, prijavi tačnu blokadu. Ne generiši HTML ručno i ne predstavljaj ga kao ekvivalent validiranom izlazu renderer-a.
+Ako Python, izvršavanje koda ili `scripts/render_map.py` nisu dostupni (na primer skill nalepljen kao jedan fajl, Hermes ili incognito razgovor), prijavi tačnu blokadu. Ne generiši HTML ručno i ne predstavljaj ga kao ekvivalent validiranom izlazu renderer-a. Umesto toga ponudi **rezervnu Mapu u markdownu** u odgovoru:
+
+- isti redosled kao model mape: cilj, sekcije, odnosi, what-if kao diskretni scenariji, otvorena pitanja, `Proveri me`;
+- u svakoj sekciji odvojeno **Izvor** (citat i lokacija) i **Tumačenje**;
+- `Proveri me` kao numerisana pitanja, a odgovori sa lokacijom u izvoru tek kad ih korisnik zatraži;
+- na vrhu jedna rečenica da je ovo rezervni format bez provere renderer-a.
 
 ## Idi u detalje
 
@@ -88,7 +95,7 @@ Ne koristi trivijalno prepričavanje. Svako objašnjenje odgovora mora vratiti k
 
 Završeno je tek kada:
 
-- postoji jedan lokalni HTML koji se otvara bez mreže;
+- postoji jedan lokalni HTML koji se otvara bez mreže, ili, kad renderer nije dostupan, rezervna Mapa u markdownu jasno označena kao takva;
 - svaka materijalna sekcija ima locirajući izvor;
 - sadržaj izvora i tumačenje su vizuelno odvojeni;
 - `Idi u detalje` i `Proveri me` rade tastaturom i mišem;
