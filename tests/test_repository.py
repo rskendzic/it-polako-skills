@@ -43,6 +43,15 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertLessEqual(len(values["description"]), 1024)
             self.assertEqual(values.get("license"), "MIT")
 
+    def test_skill_versions_match_plugin_version(self) -> None:
+        plugin_version = json.loads(
+            (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )["version"]
+        for slug in EXPECTED_SKILLS:
+            text = (ROOT / "skills" / slug / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=slug):
+                self.assertIn(f'  version: "{plugin_version}"', text)
+
     def test_claude_plugin_is_a_thin_wrapper(self) -> None:
         manifest = json.loads(
             (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
@@ -114,7 +123,6 @@ class RepositoryContractTests(unittest.TestCase):
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, text)
-        self.assertIn('version: "0.3.0"', text)
 
     def test_readme_has_copy_paste_install_and_run_examples(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

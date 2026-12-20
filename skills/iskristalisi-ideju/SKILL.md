@@ -4,7 +4,7 @@ description: Razjašnjava nedorečenu ideju nizom pitanja koja se nadovezuju na 
 license: MIT
 metadata:
   author: IT Polako
-  version: "0.3.0"
+  version: "0.4.1"
   language: sr-Latn-RS
 ---
 

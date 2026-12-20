@@ -294,6 +294,10 @@ uvx --from skills-ref==0.1.1 agentskills validate skills/it-polako-montaza
 uvx --from skills-ref==0.1.1 agentskills validate skills/mesecni-finansijski-presek
 ```
 
+### Verzija
+
+Repozitorijum ima jedan broj verzije: `version` u `.claude-plugin/plugin.json`. Svaka izmena bilo kog skilla diže verziju plugina, a `metadata.version` u svim `SKILL.md` fajlovima mora biti isti taj broj. `validate_repo.py` i testovi padaju ako se razlikuju.
+
 Claude marketplace i plugin možete proveriti komandom:
 
 ```bash

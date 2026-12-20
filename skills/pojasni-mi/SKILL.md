@@ -4,7 +4,7 @@ description: Pretvara konkretan ugovor, tabelu, kod, dokument, URL ili dijagram 
 license: MIT
 metadata:
   author: IT Polako
-  version: "0.2.0"
+  version: "0.4.1"
   language: sr-Latn-RS
 ---
 

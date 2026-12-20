@@ -70,6 +70,13 @@ def validate_skills() -> None:
 def validate_plugin() -> None:
     manifest_path = ROOT / ".claude-plugin" / "plugin.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    version = manifest.get("version")
+    if not isinstance(version, str) or not version:
+        fail("Plugin mora imati verziju")
+    for path in (ROOT / "skills").glob("*/SKILL.md"):
+        match = re.search(r'^  version: "([^"]+)"$', path.read_text(encoding="utf-8"), re.MULTILINE)
+        if match is None or match.group(1) != version:
+            fail(f"Verzija u {path.relative_to(ROOT)} mora biti verzija plugina {version}")
     if manifest.get("name") != "it-polako-skills":
         fail("Plugin name mora biti it-polako-skills")
     if manifest.get("skills") != "./skills/":
