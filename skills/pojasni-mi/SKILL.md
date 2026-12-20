@@ -46,7 +46,7 @@ Napravi jedan lokalni fajl `mapa-razumevanja.html` koji:
 7. **Otvori i proveri.** Proveri konzolu, navigaciju, `Idi u detalje`, what-if i `Proveri me`. Ne prijavljuj uspeh bez stvarnog otvaranja kada pregledač postoji.
 8. **Ponudi objavljivanje odvojeno.** Lokalni HTML je završen rezultat. Claude Artifact je opcioni kanal isporuke, nikada preduslov.
 
-Ako Python, izvršavanje koda ili `scripts/render_map.py` nisu dostupni (na primer skill nalepljen kao jedan fajl, Hermes ili incognito razgovor), prijavi tačnu blokadu. Ne generiši HTML ručno i ne predstavljaj ga kao ekvivalent validiranom izlazu renderer-a. Umesto toga ponudi **rezervnu Mapu u markdownu** u odgovoru:
+Ako Python, izvršavanje koda ili `scripts/render_map.py` nisu dostupni (na primer skill nalepljen kao jedan fajl, Hermes ili incognito razgovor), prijavi tačnu blokadu. Ne generiši HTML ručno, ni kao fajl ni kao artifact, i ne predstavljaj ga kao ekvivalent validiranom izlazu renderer-a. Umesto toga ponudi **rezervnu Mapu u markdownu** u odgovoru:
 
 - isti redosled kao model mape: cilj, sekcije, odnosi, what-if kao diskretni scenariji, otvorena pitanja, `Proveri me`;
 - u svakoj sekciji odvojeno **Izvor** (citat i lokacija) i **Tumačenje**;
@@ -89,7 +89,7 @@ Ne koristi trivijalno prepričavanje. Svako objašnjenje odgovora mora vratiti k
 - Ne pretvaraj približan podatak u precizan.
 - Ne koristi udaljene biblioteke, fontove, slike, analitiku ili mrežne pozive u HTML-u.
 - Ne koristi `eval`, dinamičko izvršavanje formule ili neproveren `innerHTML` za sadržaj izvora.
-- Ne predstavljaj objašnjenje ugovora kao pravni savet.
+- Ne predstavljaj objašnjenje ugovora kao pravni savet. Mapa ugovora, i u HTML-u i u markdown rezervi, na vidljivom mestu nosi rečenicu: **Ovo je objašnjenje dokumenta, nije pravni savet.**
 
 ## Provera
 

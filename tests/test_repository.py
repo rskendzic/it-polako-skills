@@ -129,6 +129,7 @@ class RepositoryContractTests(unittest.TestCase):
             "Najviše tri pitanja",
             "HTML artifact",
             "Markdown u odgovoru",
+            "traži saglasnost",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, text)
@@ -181,6 +182,9 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("lokal", text.lower())
         self.assertIn("putanju do direktorijuma ovog skilla", text)
         self.assertIn("apsolutnu putanju", text)
+        self.assertIn("nije pravni savet", text)
+        self.assertIn("rezervnu Mapu u markdownu", text)
+        self.assertIn("ni kao fajl ni kao artifact", text)
 
     def test_pojasni_mi_has_type_specific_rules(self) -> None:
         refs = ROOT / "skills" / "pojasni-mi" / "references"

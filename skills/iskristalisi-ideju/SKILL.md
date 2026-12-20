@@ -113,7 +113,7 @@ Ako korisnik traži završetak („dosta“ i slično), odmah završi razgovor i
 
 Izaberi prvi format koji okruženje podržava:
 
-1. **HTML artifact**, kada okruženje može da prikaže HTML stranicu u razgovoru. Kasnija ažuriranja idu u isti artifact.
+1. **HTML artifact**, kada okruženje može da prikaže HTML stranicu u razgovoru. Kasnija ažuriranja idu u isti artifact. Ako objavljivanje šalje stranicu na server (na primer Artifact u Claude Code-u ide na claude.ai), pre prvog objavljivanja jednom reci to i traži saglasnost; bez nje pređi na HTML fajl.
 2. **Samostalan HTML fajl** `radni-nacrt.html`, kada agent može da upisuje fajlove. Čuvaj ga u radnom direktorijumu ili folderu koji je korisnik dao i prijavi tačnu putanju. **PDF** napravi samo ako ga korisnik traži ili ne može da otvori HTML, i samo ako okruženje ima alat za PDF.
 3. **Markdown u odgovoru**, kada nema ni prikaza HTML-a ni upisa fajlova (na primer Hermes ili incognito razgovor) ili kada korisnik to traži.
 
