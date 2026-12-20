@@ -1,0 +1,6 @@
+interface:
+  display_name: "Postavi drugi mozak"
+  short_description: "Folder sa beleškama koji ti i agent delite, sa sinhronizacijom po izboru"
+  default_prompt: "Upotrebi $postavi-drugi-mozak. Postavi mi drugi mozak na ovom računaru: prvo sam pogledaj šta imam, pa me pitaj samo ono što ne možeš da vidiš, jedno po jedno, sa predlogom odgovora. Ništa ne instaliraj i ne prepisuj bez mog odobrenja."
+policy:
+  allow_implicit_invocation: true

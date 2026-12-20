@@ -1,0 +1,6 @@
+---
+tags:
+  - kategorije
+---
+
+![[Ljudi.base]]

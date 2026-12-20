@@ -1,0 +1,163 @@
+---
+name: postavi-drugi-mozak
+description: Postavlja lični „drugi mozak" na laptopu čoveka koji nije programer — folder sa beleškama u markdownu po uzoru na vault Steph Ango (kepano), sa AGENTS.md pravilima za agenta, Home beleškom, šablonima i sinhronizacijom koju čovek izabere (OneDrive, Google Drive, iCloud ili lokalno), bez git-a. Koristi kad korisnik traži da mu se postavi drugi mozak, sistem za beleške, lična baza znanja ili Obsidian vault, ili kaže „hoću da agent pamti moje beleške". Ne koristi za sređivanje postojećeg vaulta po drugom sistemu, za timsku wiki bazu ni za vektorsku pretragu.
+license: MIT
+metadata:
+  author: IT Polako
+  version: "0.1.0"
+  language: sr-Latn-RS
+---
+
+# Postavi drugi mozak
+
+Postavljaš jednom čoveku folder sa beleškama koji on i bilo koji agent (Claude Code, Codex, Cursor i drugi) mogu da čitaju i pišu. Drugi mozak je **običan folder sa `.md` fajlovima**. Obsidian je opcioni prozor na taj folder. Nema baze, nema git-a, nema servera.
+
+Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
+
+## Jezik i ton
+
+- Piši na srpskom, latinicom i ekavicom, kratko. Drugi jezik samo kad ga korisnik traži.
+- Bez žargona: „folder", „sinhronizacija", „beleška". Ako moraš tehnički izraz, objasni ga u pola rečenice.
+- Jedno pitanje po poruci, uz tvoj predlog odgovora. Korisnik treba samo da kaže „da" ili da ispravi.
+
+## Šta pravi
+
+```text
+<Drugi mozak>/
+├── AGENTS.md          pravila za svakog agenta koji radi u folderu
+├── CLAUDE.md          samo red @AGENTS.md (za Claude Code)
+├── Home.md            ulaz: šta je gde i kako se traži
+├── <beleške>.md       sve što korisnik sam piše ide u koren
+├── Reference/         stvari iz sveta: knjige, filmovi, mesta, firme
+├── Isecci/            tuđi tekstovi sačuvani sa interneta
+├── Dnevne/            dnevne beleške, ime YYYY-MM-DD.md
+├── Kategorije/        po jedna beleška za svaku kategoriju (Projekti, Ljudi…)
+├── Sabloni/           šabloni beleški (+ Sabloni/Bases za Obsidian prikaze)
+├── Prilozi/           slike, PDF-ovi i ostali fajlovi
+└── .obsidian/         tri mala podešavanja, samo ako folder još nije vault
+```
+
+Sve to postoji kao gotovi fajlovi u `assets/vault/` ovog skilla. Razreši putanju do direktorijuma ovog skilla i kopiraj odatle.
+
+### Zašto baš ovako (kepano model)
+
+- **Folderi po poreklu, ne po temi.** Folder kaže *odakle* je beleška (moja, iz sveta, isečak, dnevna), nikad *o čemu* je. Tema i vrsta su u svojstvima, pa se beleška nikad ne seli kad projekat završi.
+- **Kategorija je link, ne folder.** `categories: ["[[Projekti]]"]`. Jedna beleška može biti u više kategorija.
+- **Linkuj bogato.** Prvo pominjanje osobe, projekta ili pojma je `[[link]]`, i kad ta beleška još ne postoji.
+- **Kategorije i tagovi u množini.** Datumi uvek `YYYY-MM-DD`.
+
+Ovo je prilagođeni kepano model. Kepano u ličnom vaultu drži kategorije u korenu; ovde su u `Kategorije/` da koren ostane pregledan čoveku koji ne koristi Obsidian.
+
+## Postupak
+
+### 1. Izviđanje (bez pitanja)
+
+Utvrdi sam, pre prvog pitanja:
+
+1. **Operativni sistem** (macOS, Windows, Linux) i koji si agent.
+2. **Postojeći vault.** Potraži foldere sa `.obsidian/` ili `AGENTS.md` u kućnom folderu do dubine 3 i u folderima sinhronizacije (`references/sinhronizacija.md`). Ne ulazi dublje i ne čitaj sadržaj beleški, samo imena foldera i broj `.md` fajlova.
+3. **Sinhronizacija.** Koji klijenti su instalirani i koji su lični, a koji poslovni. Putanje i provere su u `references/sinhronizacija.md`. Pročitaj ga sada.
+
+Ako nađeš postojeći vault, idi na [Postojeći vault](#postojeći-vault) i ne pravi novu strukturu preko njega.
+
+### 2. Pitanja
+
+Najviše pet pitanja, ovim redom, svako sa predlogom iz izviđanja. Preskoči pitanje na koje već znaš odgovor.
+
+1. **Kako da te zovem?** Ide u AGENTS.md.
+2. **Telefon.** „Hoćeš li beleške da otvaraš i na telefonu? Koji telefon?" Ovo menja izbor sinhronizacije, pa ide pre nje.
+3. **Gde da sinhronizujem.** Predlog po pravilu iz [Izbor sinhronizacije](#izbor-sinhronizacije). Navedi šta si video na računaru i zašto predlažeš baš to, u jednoj rečenici.
+4. **Ime foldera.** Predlog: `Drugi mozak`.
+5. **Obsidian.** „Hoćeš li Obsidian kao prozor na beleške? Nije obavezan." Ako kaže da, a nije instaliran, uputi ga na obsidian.md; instalaciju radi on.
+
+### 3. Izbor sinhronizacije
+
+Predlog se bira ovim redom. Prvi koji važi je predlog; korisnik bira.
+
+1. **iPhone i hoće Obsidian na telefonu** → iCloud, folder `Obsidian` u iCloud Drive-u (samo uz Mac). Obsidian na iOS-u zvanično ne podržava Google Drive ni OneDrive. Ako je računar Windows, a telefon iPhone, reci da besplatnog pouzdanog puta nema i ponudi: lokalno + Obsidian Sync (plaćen, odluka je njegova) ili beleške na telefonu samo za čitanje kroz aplikaciju Drive/OneDrive.
+2. **Lični OneDrive je instaliran** (Microsoft okruženje) → OneDrive.
+3. **Google Drive za desktop je instaliran** → Google Drive.
+4. **Mac bez ičega od toga** → iCloud Drive.
+5. **Ništa** → lokalno, bez sinhronizacije. Reci da tada nema rezervne kopije ni istorije verzija, i ponudi da kasnije premestite folder.
+
+Pravila koja važe uvek:
+
+- **Poslovni OneDrive ili Google nalog firme ne predlaži** za lične beleške. Firma upravlja tim nalogom; kad čovek promeni posao, beleške ostaju firmi. Ako je jedini klijent poslovni, reci to otvoreno i predloži lokalno ili lični nalog. Ako on ipak izabere poslovni, poštuj izbor i upiši ga u AGENTS.md.
+- **iCloud na Windowsu ne predlaži.** Obsidian upozorava da tamo pravi duplikate i kvari fajlove.
+- **Jedan folder, jedna sinhronizacija.** Ne stavljaj vault u folder koji već sinhronizuju dva servisa.
+- **Ne menjaj podešavanja klijenta za sinhronizaciju sam.** Kaži korisniku gde da klikne, pa proveri rezultat.
+
+### 4. Dostupno van mreže
+
+Drive, OneDrive i iCloud podrazumevano mogu da drže samo „senku" fajla, a sadržaj spuste tek kad ga neko otvori. Agent i pretraga tada ne vide beleške. Zato:
+
+1. Napravi prazan folder vaulta.
+2. Uputi korisnika da ga označi kao stalno dostupan na računaru. Tačan klik za svaki servis je u `references/sinhronizacija.md`.
+3. Proveri komandom iz istog fajla. Ako ne možeš da proveriš (npr. Google Drive u režimu strimovanja na Windowsu), traži da ti potvrdi šta vidi, ili predloži režim „Mirror" (preslikavanje) za ceo Drive.
+
+Lokalni folder preskače ovaj korak.
+
+### 5. Pravljenje strukture
+
+1. Kopiraj `assets/vault/` u izabrani folder, osim `.obsidian/` i `CLAUDE.md` (koraci 3 i 4). **Pravilo bez prepisivanja:** fajl koji već postoji ne diraš; preskočiš ga i to zabeležiš.
+2. Napravi prazne foldere `Reference/`, `Isecci/`, `Dnevne/` i `Prilozi/`.
+3. Iz `.obsidian/` kopiraj samo fajlove kojih u folderu nema, i to dok Obsidian nije otvoren na tom folderu (inače ih Obsidian prepiše). U njima su samo folderi za šablone, dnevne beleške i priloge, i tipovi svojstava.
+4. `CLAUDE.md` kopiraj samo ako je agent Claude Code ili korisnik planira da ga koristi. Sadrži samo `@AGENTS.md`.
+5. U `AGENTS.md` popuni polja pisana velikim slovima u `{{…}}`: ime, datum postavljanja, sinhronizaciju, putanju, OS, Obsidian da/ne. Oznake `{{date}}` u šablonima ostavi; njih popunjava Obsidian, a agent ih menja datumom kad sam pravi belešku.
+6. U `Home.md` upiši datum postavljanja.
+
+Imena foldera i sistemskih fajlova su bez kvačica (`Sabloni`, `Isecci`), jer Mac i Windows različito zapisuju š, č, ž u imenima fajlova i sinhronizacija ume od toga da napravi duplikat. Imena beleški smeju da imaju kvačice.
+
+### 6. Proba
+
+1. Napravi `Dnevne/<danas>.md` iz šablona `Sabloni/Dan.md`.
+2. Napravi probnu belešku u korenu, nađi je pretragom (vidi [Pretraga](#pretraga)), pa je obriši. To je tvoj fajl, smeš.
+3. Kod sinhronizacije: zamoli korisnika da na drugom uređaju ili na webu servisa vidi da li se pojavila današnja dnevna beleška. Ako nema drugog uređaja, preskoči i reci to.
+4. Ako je Obsidian instaliran: neka otvori folder kao vault („Open folder as vault") i potvrdi da vidi Home.
+
+### 7. Predaja
+
+Kratko, ovim redom:
+
+1. Gde je folder i kako se sinhronizuje.
+2. **Kako da ti se obraća:** „zapiši…", „nađi šta sam pisao o…", „napravi belešku o sastanku sa…". Agent pre posla čita `AGENTS.md`.
+3. **Duplikati kod sukoba.** Kad se ista beleška menja na dva uređaja pre nego što se sinhronizuju, servis čuva obe verzije pod dva imena. To nije kvar. Agent ih prijavi i spoji tek uz njegovo da.
+4. **Istorija verzija** za njegov servis, jednom rečenicom (`references/sinhronizacija.md`). Za iCloud i lokalno reci otvoreno da istorije verzija nema i ponudi Time Machine (Mac) ili File History (Windows), ili Obsidian-ov dodatak „File recovery".
+5. **Šta ne ide u beleške:** lozinke, brojevi kartica i računa, JMBG, kodovi. Folder je u oblaku.
+
+## Postojeći vault
+
+- Ne premeštaj, ne preimenuj i ne menjaj postojeće beleške.
+- Ponudi jedno od dva:
+  1. **Dodaj pravila:** samo `AGENTS.md` (prilagođen stvarnoj strukturi koju vidiš, ne kepano strukturi) i `Home.md` ako ga nema.
+  2. **Nov folder** pored starog, po ovom skillu. Stare beleške ostaju gde jesu; selidba je poseban posao i ne radiš je bez izričitog „da" za svaki korak.
+- Ako je vault u gitu, ne diraj git i ne uklanjaj ga.
+
+## Pretraga
+
+Bez vektorske baze. Beleške su tekst:
+
+- macOS i Linux: `rg -il "<reč>" -g '!Sabloni/**' -g '!Kategorije/**' -g '!AGENTS.md' -g '!Home.md' "<vault>"`, a ako `rg` ne postoji, `grep -ril --include='*.md' --exclude-dir=Sabloni --exclude-dir=Kategorije --exclude-dir=.obsidian --exclude=AGENTS.md --exclude=Home.md "<reč>" "<vault>"`.
+- Windows (PowerShell): `Get-ChildItem "<vault>" -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch '\\(Sabloni|Kategorije)\\' -and $_.Name -notin 'AGENTS.md','Home.md' } | Select-String -Pattern "<reč>" -List`.
+- Šabloni, kategorije, `AGENTS.md` i `Home.md` su isključeni jer sadrže reči kao „sastanak" i „projekat", pa bi zatrpali svaki rezultat.
+- Po svojstvima: traži red u frontmatter-u, npr. `categories:` pa `[[Projekti]]`, ili `status: aktivan`.
+- Srpske reči imaju padeže: traži koren („sastan", „Marko"), ne celu reč.
+
+Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja.
+
+## Zabranjeno
+
+- Ne instaliraj ništa na računar korisnika (Obsidian, klijente za sinhronizaciju, `rg`) bez njegovog izričitog „da". Najčešće je bolje da instalira on.
+- Ne menjaj podešavanja sinhronizacije, sistema ni drugih aplikacija.
+- Ne čitaj sadržaj tuđih ili postojećih beleški pri izviđanju.
+- Ne uvodi git, bazu, vektorsku pretragu, dodatke za Obsidian ni skripte koje korisnik mora da pokreće.
+- Ne pravi foldere po temama (Posao, Zdravlje, Projekti…). Tema je u svojstvima.
+- Ne obećavaj istoriju verzija koju izabrani servis nema.
+
+## Provera pre predaje
+
+- Struktura postoji i nijedan postojeći fajl nije prepisan.
+- `AGENTS.md` i `Home.md` nemaju nepopunjeno polje velikim slovima u `{{…}}`.
+- Folder je dostupan van mreže ili je korisnik potvrdio da jeste (osim lokalno).
+- Probna beleška je nađena pretragom i obrisana.
+- Korisnik zna: gde je folder, kako se obraća agentu, šta su duplikati, ima li istoriju verzija.

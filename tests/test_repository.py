@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_SKILLS = {"iskristalisi-ideju", "pojasni-mi"}
-STANDALONE_SKILLS = {"it-polako-montaza", "mesecni-finansijski-presek"}
+STANDALONE_SKILLS = {"it-polako-montaza", "mesecni-finansijski-presek", "postavi-drugi-mozak"}
 EXPECTED_SKILLS = PLUGIN_SKILLS | STANDALONE_SKILLS
 
 

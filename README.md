@@ -5,10 +5,11 @@ Agent Skills na srpskom, latinicom i ekavicom. Plugin `it-polako-skills` sadrži
 - **Iskristališi ideju** pretvara nedorečenu ili već razrađenu ideju u proverljiv Radni nacrt i sledeći test.
 - **Pojasni mi** pretvara konkretan izvor u samostalnu interaktivnu HTML Mapu razumevanja.
 
-U repou su i dva samostalna skilla, koja nisu deo plugina i instaliraju se ručno (vidi [Samostalni skillovi](#samostalni-skillovi)):
+U repou su i tri samostalna skilla, koja nisu deo plugina i instaliraju se ručno (vidi [Samostalni skillovi](#samostalni-skillovi)):
 
 - **IT Polako montaža** montira IT Polako klip od originalnog 4K HLG snimka do proverenog završnog fajla, u izgledu serijala.
 - **Mesečni finansijski presek** zatvara prethodni mesec iz bankovnih izvoda po vašem config-u: kontrola bilansa, kategorije, normalizacija i izveštaj, sa zapisom ili bez njega.
+- **Postavi drugi mozak** postavlja lični folder sa beleškama koji vi i agent delite, po uzoru na vault Steph Ango, sa sinhronizacijom koju izaberete i bez git-a.
 
 Skill nije poseban program koji pokrećete u terminalu. Instalirate ga u Claude Code, Codex ili drugi podržani agent, a zatim ga pozovete u razgovoru.
 
@@ -61,7 +62,7 @@ Za Claude Code kroz otvoreni Agent Skills format umesto plugin-a zamenite `codex
 
 ### Samostalni skillovi
 
-`it-polako-montaza` i `mesecni-finansijski-presek` su u folderu `samostalni-skillovi/`, van plugina. Plugin i podrazumevani `skills add` ih ne instaliraju. Instalirajte samo onaj koji vam treba.
+`it-polako-montaza`, `mesecni-finansijski-presek` i `postavi-drugi-mozak` su u folderu `samostalni-skillovi/`, van plugina. Plugin i podrazumevani `skills add` ih ne instaliraju. Instalirajte samo onaj koji vam treba.
 
 Kroz `skills` CLI, uz `--full-depth`:
 
@@ -74,7 +75,7 @@ npx --yes skills@1.5.26 add rskendzic/it-polako-skills \
   --yes
 ```
 
-Za Claude Code zamenite `codex` sa `claude-code`, a za finansijski presek `it-polako-montaza` sa `mesecni-finansijski-presek`.
+Za Claude Code zamenite `codex` sa `claude-code`, a za finansijski presek ili drugi mozak `it-polako-montaza` sa `mesecni-finansijski-presek` ili `postavi-drugi-mozak`.
 
 Ručno, kopiranjem foldera u lične skillove Claude Code-a:
 
@@ -126,6 +127,10 @@ Montiraj klip iz ovog foldera. Original je u assets/source/, beleške u producti
 Zatvori septembar. Config je u ~/Finansije/finansije.config.yaml.
 ```
 
+```text
+/postavi-drugi-mozak
+```
+
 ### Codex
 
 ```text
@@ -150,7 +155,11 @@ Montiraj klip iz ovog foldera i prijavi šta nije provereno.
 $mesecni-finansijski-presek postavi
 ```
 
-Codex može automatski da izabere `iskristalisi-ideju`. `pojasni-mi`, `it-polako-montaza` i `mesecni-finansijski-presek` zahtevaju eksplicitan poziv, jer čitaju konkretan ili privatan izvor i prave fajl.
+```text
+$postavi-drugi-mozak
+```
+
+Codex može automatski da izabere `iskristalisi-ideju`. `postavi-drugi-mozak` se takođe bira automatski kad tražite sistem za beleške. `pojasni-mi`, `it-polako-montaza` i `mesecni-finansijski-presek` zahtevaju eksplicitan poziv, jer čitaju konkretan ili privatan izvor i prave fajl.
 
 ## Šta dobijate
 
@@ -226,6 +235,18 @@ Usput:
 
 Skriptovi koriste samo standardnu biblioteku. Za config u YAML-u potreban je PyYAML; config u JSON-u radi i bez njega. Ne daje investicione savete.
 
+### Postavi drugi mozak
+
+Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda računar (operativni sistem, postojeći vault, instalirane servise za sinhronizaciju), pa postavi najviše pet pitanja, jedno po jedno, sa predlogom odgovora. Zatim napravi:
+
+- `AGENTS.md` sa pravilima za svakog agenta: gde šta ide, imena beleški, svojstva, linkovi, pretraga i šta sme sam, a za šta pita;
+- `Home.md` kao ulaz, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
+- foldere po poreklu beleške (`Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/`), ne po temi. Tema i vrsta su u svojstvima.
+
+Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
+
+Struktura je po uzoru na [kepano-obsidian](https://github.com/kepano/kepano-obsidian) (MIT); šabloni i pravila su napisani iznova, na srpskom.
+
 ## Probajte primer bez agenta
 
 Repo sadrži potpuno sintetički ugovor i očekivani HTML:
@@ -279,6 +300,10 @@ Koristi se samo uz originalni snimak, produkcione beleške ili scenario, vizueln
 
 Koristi se za lični budžet iz bankovnih izvoda. Ne koristi se za poslovno knjigovodstvo, poreske prijave ni investicione savete. Izvori su samo za čitanje, a ništa se ne upisuje bez odobrenja.
 
+### Postavi drugi mozak
+
+Koristi se za nov lični sistem beleški. Ne koristi se za sređivanje postojećeg vaulta po drugom sistemu, timsku wiki bazu ni vektorsku pretragu. Postojeće beleške ne premešta, ne preimenuje i ne čita.
+
 ## Arhitektura
 
 ```text
@@ -301,12 +326,17 @@ it-polako-skills/
 │   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
 │   │   ├── references/              # izgled, efekti, motion graphic, transkript i rez, HLG, ograničeno okruženje
 │   │   └── scripts/hlg_boje.py
-│   └── mesecni-finansijski-presek/
+│   ├── mesecni-finansijski-presek/
+│   │   ├── SKILL.md                 # kanonsko ponašanje
+│   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
+│   │   ├── assets/                  # config šabloni, šablon izveštaja i zapisa
+│   │   ├── references/              # config, parsiranje izvoda, normalizacija
+│   │   └── scripts/                 # proveri_config.py, kontrola_bilansa.py, obracun_viska.py
+│   └── postavi-drugi-mozak/
 │       ├── SKILL.md                 # kanonsko ponašanje
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│       ├── assets/                  # config šabloni, šablon izveštaja i zapisa
-│       ├── references/              # config, parsiranje izvoda, normalizacija
-│       └── scripts/                 # proveri_config.py, kontrola_bilansa.py, obracun_viska.py
+│       ├── assets/vault/            # AGENTS.md, Home, kategorije, šabloni, Obsidian podešavanja
+│       └── references/              # sinhronizacija: putanje, dostupnost van mreže, verzije, sukobi
 ├── examples/                        # samo sintetički primeri
 ├── evals/                           # obavezna i zabranjena ponašanja
 └── tests/
@@ -323,6 +353,7 @@ uvx --from skills-ref==0.1.1 agentskills validate skills/iskristalisi-ideju
 uvx --from skills-ref==0.1.1 agentskills validate skills/pojasni-mi
 uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/it-polako-montaza
 uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/mesecni-finansijski-presek
+uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/postavi-drugi-mozak
 ```
 
 ### Verzija

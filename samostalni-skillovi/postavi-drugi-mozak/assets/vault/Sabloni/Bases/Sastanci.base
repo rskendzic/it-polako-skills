@@ -1,0 +1,32 @@
+filters:
+  and:
+    - categories.contains(link("Sastanci"))
+    - '!file.inFolder("Sabloni")'
+properties:
+  file.name:
+    displayName: Sastanak
+  note.date:
+    displayName: Datum
+  note.people:
+    displayName: Ljudi
+views:
+  - type: table
+    name: Sastanci
+    order:
+      - file.name
+      - date
+      - people
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: Osoba
+    filters:
+      and:
+        - list(people).contains(this)
+    order:
+      - file.name
+      - date
+    sort:
+      - property: date
+        direction: DESC

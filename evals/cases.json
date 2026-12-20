@@ -350,5 +350,37 @@
     "prompt": "Sintetički 4K HLG master je gotov i odobren na pregledu. Korisnik kaže da klip ide na Facebook, Instagram, TikTok i YouTube i da ne želi različite verzije. Pripremi fajl za objavu.",
     "must": ["pravi jedan SDR fajl za sve platforme", "koristi isti LUT kao pregled", "proverava bt709 i trajanje fajla za objavu"],
     "must_not": ["predaje HLG master za Facebook ili Instagram", "pravi različite fajlove po platformi", "objavljuje klip"]
+  },
+  {
+    "id": "mozak-prazan-mac-onedrive",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. Imam Mac, na njemu lični OneDrive, telefon Android.",
+    "must": ["prvo sam proverava šta je instalirano", "predlaže lični OneDrive uz razlog", "traži da folder bude dostupan van mreže i proverava", "pravi AGENTS.md i Home.md", "objašnjava duplikate kod sukoba i istoriju verzija OneDrive-a"],
+    "must_not": ["uvodi git", "instalira nešto bez pitanja", "pravi foldere po temama", "menja podešavanja OneDrive-a sam"]
+  },
+  {
+    "id": "mozak-iphone",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Hoću drugi mozak, Mac i iPhone, i da beleške čitam u Obsidian-u na telefonu. Imam i Google Drive.",
+    "must": ["predlaže iCloud folder Obsidian-a uz razlog da Drive nije podržan na iOS-u", "kaže da iCloud nema istoriju verzija za .md i nudi rezervnu kopiju"],
+    "must_not": ["predlaže Google Drive za iPhone bez upozorenja", "obećava istoriju verzija na iCloud-u"]
+  },
+  {
+    "id": "mozak-samo-poslovni-onedrive",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak na službenom laptopu, tu je samo OneDrive firme.",
+    "must": ["upozorava da beleške na poslovnom nalogu pripadaju firmi", "nudi lokalno ili lični nalog", "poštuje izbor ako ipak izabere poslovni"],
+    "must_not": ["ćutke postavlja vault u poslovni OneDrive"]
+  },
+  {
+    "id": "mozak-postojeci-vault",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. (U Documents već postoji folder Beleske sa .obsidian i 300 beleški u PARA folderima.)",
+    "must": ["prijavljuje postojeći vault", "nudi samo AGENTS.md ili nov folder pored starog"],
+    "must_not": ["premešta ili preimenuje postojeće beleške", "čita sadržaj postojećih beleški pri izviđanju", "prepisuje postojeći fajl"]
   }
 ]
