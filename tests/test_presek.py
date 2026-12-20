@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "mesecni-finansijski-presek"
+SKILL = ROOT / "samostalni-skillovi" / "mesecni-finansijski-presek"
 SCRIPTS = SKILL / "scripts"
 EXAMPLES = ROOT / "examples" / "mesecni-finansijski-presek"
 DANAS = dt.date(2026, 10, 10)

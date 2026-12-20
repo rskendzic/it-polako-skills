@@ -13,12 +13,18 @@ from typing import NoReturn
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_SKILLS = {
-    "iskristalisi-ideju",
-    "pojasni-mi",
-    "it-polako-montaza",
-    "mesecni-finansijski-presek",
-}
+PLUGIN_SKILLS = {"iskristalisi-ideju", "pojasni-mi"}
+STANDALONE_SKILLS = {"it-polako-montaza", "mesecni-finansijski-presek"}
+EXPECTED_SKILLS = PLUGIN_SKILLS | STANDALONE_SKILLS
+PLUGIN_DIR = "skills"
+STANDALONE_DIR = "samostalni-skillovi"
+
+
+def skill_files() -> list[Path]:
+    return [
+        *(ROOT / PLUGIN_DIR).glob("*/SKILL.md"),
+        *(ROOT / STANDALONE_DIR).glob("*/SKILL.md"),
+    ]
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FRONTMATTER_PATTERN = re.compile(r"^---\n(.*?)\n---\n(.+)$", re.DOTALL)
 
@@ -42,11 +48,13 @@ def parse_frontmatter(path: Path) -> tuple[dict[str, str], str]:
 
 
 def validate_skills() -> None:
-    skill_files = list((ROOT / "skills").glob("*/SKILL.md"))
-    found = {path.parent.name for path in skill_files}
-    if found != EXPECTED_SKILLS:
-        fail(f"Očekivani su tačno skillovi {sorted(EXPECTED_SKILLS)}, pronađeno {sorted(found)}")
-    for path in skill_files:
+    in_plugin = {path.parent.name for path in (ROOT / PLUGIN_DIR).glob("*/SKILL.md")}
+    if in_plugin != PLUGIN_SKILLS:
+        fail(f"Plugin ({PLUGIN_DIR}/) mora sadržati tačno {sorted(PLUGIN_SKILLS)}, pronađeno {sorted(in_plugin)}")
+    standalone = {path.parent.name for path in (ROOT / STANDALONE_DIR).glob("*/SKILL.md")}
+    if standalone != STANDALONE_SKILLS:
+        fail(f"{STANDALONE_DIR}/ mora sadržati tačno {sorted(STANDALONE_SKILLS)}, pronađeno {sorted(standalone)}")
+    for path in skill_files():
         values, body = parse_frontmatter(path)
         name = values.get("name", "")
         description = values.get("description", "")
@@ -70,6 +78,13 @@ def validate_skills() -> None:
 def validate_plugin() -> None:
     manifest_path = ROOT / ".claude-plugin" / "plugin.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    version = manifest.get("version")
+    if not isinstance(version, str) or not version:
+        fail("Plugin mora imati verziju")
+    for path in (ROOT / PLUGIN_DIR).glob("*/SKILL.md"):
+        match = re.search(r'^  version: "([^"]+)"$', path.read_text(encoding="utf-8"), re.MULTILINE)
+        if match is None or match.group(1) != version:
+            fail(f"Verzija u {path.relative_to(ROOT)} mora biti verzija plugina {version}")
     if manifest.get("name") != "it-polako-skills":
         fail("Plugin name mora biti it-polako-skills")
     if manifest.get("skills") != "./skills/":
@@ -108,7 +123,7 @@ def validate_evals() -> None:
 
 
 def validate_hlg_helper() -> None:
-    helper = ROOT / "skills" / "it-polako-montaza" / "scripts" / "hlg_boje.py"
+    helper = ROOT / STANDALONE_DIR / "it-polako-montaza" / "scripts" / "hlg_boje.py"
     result = subprocess.run(
         [sys.executable, str(helper), "boja", "#FFFFFF", "#FBD800"],
         cwd=ROOT,
@@ -159,7 +174,7 @@ def validate_rendering() -> None:
 
 
 def validate_presek() -> None:
-    skill = ROOT / "skills" / "mesecni-finansijski-presek" / "scripts"
+    skill = ROOT / STANDALONE_DIR / "mesecni-finansijski-presek" / "scripts"
     examples = ROOT / "examples" / "mesecni-finansijski-presek"
     config = subprocess.run(
         [sys.executable, str(skill / "proveri_config.py"),

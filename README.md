@@ -1,9 +1,12 @@
 # IT Polako Skills
 
-Četiri Agent Skilla na srpskom, latinicom i ekavicom:
+Agent Skills na srpskom, latinicom i ekavicom. Plugin `it-polako-skills` sadrži dva skilla:
 
 - **Iskristališi ideju** pretvara nedorečenu ili već razrađenu ideju u proverljiv Radni nacrt i sledeći test.
 - **Pojasni mi** pretvara konkretan izvor u samostalnu interaktivnu HTML Mapu razumevanja.
+
+U repou su i dva samostalna skilla, koja nisu deo plugina i instaliraju se ručno (vidi [Samostalni skillovi](#samostalni-skillovi)):
+
 - **IT Polako montaža** montira IT Polako klip od originalnog 4K HLG snimka do proverenog završnog fajla, u izgledu serijala.
 - **Mesečni finansijski presek** zatvara prethodni mesec iz bankovnih izvoda po vašem config-u: kontrola bilansa, kategorije, normalizacija i izveštaj, sa zapisom ili bez njega.
 
@@ -34,7 +37,7 @@ npx --yes skills@1.5.26 add rskendzic/it-polako-skills
 
 CLI zatim nudi izbor skilla, agenta i project/global instalacije.
 
-Svi skillovi globalno za Codex, bez dodatnih pitanja:
+Oba skilla iz plugina globalno za Codex, bez dodatnih pitanja:
 
 ```bash
 npx --yes skills@1.5.26 add rskendzic/it-polako-skills \
@@ -55,6 +58,33 @@ npx --yes skills@1.5.26 add rskendzic/it-polako-skills \
 ```
 
 Za Claude Code kroz otvoreni Agent Skills format umesto plugin-a zamenite `codex` sa `claude-code`.
+
+### Samostalni skillovi
+
+`it-polako-montaza` i `mesecni-finansijski-presek` su u folderu `samostalni-skillovi/`, van plugina. Plugin i podrazumevani `skills add` ih ne instaliraju. Instalirajte samo onaj koji vam treba.
+
+Kroz `skills` CLI, uz `--full-depth`:
+
+```bash
+npx --yes skills@1.5.26 add rskendzic/it-polako-skills \
+  --full-depth \
+  --skill it-polako-montaza \
+  --agent codex \
+  --global \
+  --yes
+```
+
+Za Claude Code zamenite `codex` sa `claude-code`, a za finansijski presek `it-polako-montaza` sa `mesecni-finansijski-presek`.
+
+Ručno, kopiranjem foldera u lične skillove Claude Code-a:
+
+```bash
+git clone https://github.com/rskendzic/it-polako-skills.git
+mkdir -p ~/.claude/skills
+cp -R it-polako-skills/samostalni-skillovi/it-polako-montaza ~/.claude/skills/
+```
+
+Samostalni skill se poziva bez prefiksa plugina: `/it-polako-montaza` u Claude Code-u, `$it-polako-montaza` u Codex-u.
 
 ### Lokalni razvoj Claude plugin-a
 
@@ -81,17 +111,17 @@ Moram da razumem obaveze, rokove, uslove raskida i šta treba da proverim pre po
 ```
 
 ```text
-/it-polako-skills:it-polako-montaza
+/it-polako-montaza
 
 Montiraj klip iz ovog foldera. Original je u assets/source/, beleške u production-notes.md, reference u assets/style-reference/, fontovi u assets/fonts/.
 ```
 
 ```text
-/it-polako-skills:mesecni-finansijski-presek postavi
+/mesecni-finansijski-presek postavi
 ```
 
 ```text
-/it-polako-skills:mesecni-finansijski-presek
+/mesecni-finansijski-presek
 
 Zatvori septembar. Config je u ~/Finansije/finansije.config.yaml.
 ```
@@ -126,7 +156,7 @@ Codex može automatski da izabere `iskristalisi-ideju`. `pojasni-mi`, `it-polako
 
 ### Iskristališi ideju
 
-Agent vodi razgovor jednim materijalnim pitanjem odjednom i održava **Radni nacrt** sa:
+Agent postavlja pitanja koja se nadovezuju na vaše odgovore, dok se ideja ne razjasni. Svako pitanje ima broj, naslov, zašto je važno, šta menja i predlog odgovora sa izvorom. Predlog ostaje pretpostavka dok ga ne potvrdite. Posle odgovora dobijate samo kratak status, a **Radni nacrt** tek na kraju, sa:
 
 - ishodom, problemom i korisnikom;
 - činjenicama i pretpostavkama;
@@ -134,7 +164,7 @@ Agent vodi razgovor jednim materijalnim pitanjem odjednom i održava **Radni nac
 - granicama, rizicima i otvorenim pitanjima;
 - najjeftinijim testom koji može da obori ključnu pretpostavku.
 
-Ako kažete da je dosta, agent odmah vraća trenutno stanje i označava šta je ostalo otvoreno.
+Nacrt stiže kao HTML artifact, samostalan HTML fajl ili markdown, zavisno od okruženja. Ako kažete „pokaži nacrt“, dobijate trenutno stanje i nastavljate. Ako kažete „dosta“, agent odmah vraća trenutno stanje i označava šta je ostalo otvoreno.
 
 ### Pojasni mi
 
@@ -174,7 +204,7 @@ Potrebni su `ffmpeg` sa `libx265` i `zimg`, Python 3 sa Pillow-om i lokalni mode
 
 Sve što je lično — banke, računi (samo poslednje 4 cifre), trgovci, krediti, ciljevi i gde se vodi zapis — živi u vašem `finansije.config.yaml`, ne u skillu.
 
-Počnite sa „postavi". Agent pravi config kroz razgovor, pokazuje tabelu spremnosti (pristup mejlu, izvodi koje prilažete sami, folder za zapis, alati) i kaže šta prvo treba uraditi. Prvi presek nudi čim ništa kritično ne fali, a mesečni zakazani zadatak tek posle prvog uspešnog preseka. Uputstvo za korisnika je u [README skilla](skills/mesecni-finansijski-presek/README.md).
+Počnite sa „postavi". Agent pravi config kroz razgovor, pokazuje tabelu spremnosti (pristup mejlu, izvodi koje prilažete sami, folder za zapis, alati) i kaže šta prvo treba uraditi. Prvi presek nudi čim ništa kritično ne fali, a mesečni zakazani zadatak tek posle prvog uspešnog preseka. Uputstvo za korisnika je u [README skilla](samostalni-skillovi/mesecni-finansijski-presek/README.md).
 
 Agent pravi izveštaj u razgovoru, a zapis samo ako ga želite i tek posle vašeg odobrenja:
 
@@ -218,13 +248,13 @@ Otvorite `mapa-razumevanja.html` dvoklikom ili direktno iz pregledača.
 Sintetički config i izvod za finansijski presek:
 
 ```bash
-python3 skills/mesecni-finansijski-presek/scripts/proveri_config.py \
+python3 samostalni-skillovi/mesecni-finansijski-presek/scripts/proveri_config.py \
   examples/mesecni-finansijski-presek/sinteticki-config.json
-python3 skills/mesecni-finansijski-presek/scripts/kontrola_bilansa.py \
+python3 samostalni-skillovi/mesecni-finansijski-presek/scripts/kontrola_bilansa.py \
   examples/mesecni-finansijski-presek/sinteticki-izvod.txt \
   --config examples/mesecni-finansijski-presek/sinteticki-config.json \
   --pocetno 100000 --zavrsno 167716.19 --isplate 32634.56 --uplate 100350.75
-python3 skills/mesecni-finansijski-presek/scripts/obracun_viska.py \
+python3 samostalni-skillovi/mesecni-finansijski-presek/scripts/obracun_viska.py \
   examples/mesecni-finansijski-presek/sinteticki-mesec.json \
   --config examples/mesecni-finansijski-presek/sinteticki-config.json
 ```
@@ -256,16 +286,16 @@ it-polako-skills/
 ├── .claude-plugin/
 │   ├── marketplace.json             # Claude Code distribucija
 │   └── plugin.json                  # tanak Claude Code omotač
-├── skills/
+├── skills/                          # samo skillovi iz plugina
 │   ├── iskristalisi-ideju/
-│   │   ├── SKILL.md                 # kanonsko ponašanje
-│   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│   │   └── references/
-│   ├── pojasni-mi/
-│   │   ├── SKILL.md                 # kanonsko ponašanje
-│   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│   │   ├── references/
-│   │   └── scripts/render_map.py
+│   │   ├── SKILL.md                 # kanonsko ponašanje i šablon Radnog nacrta
+│   │   └── agents/openai.yaml       # Codex/ChatGPT prikaz
+│   └── pojasni-mi/
+│       ├── SKILL.md                 # kanonsko ponašanje
+│       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
+│       ├── references/
+│       └── scripts/render_map.py
+├── samostalni-skillovi/             # u repou, ali van plugina
 │   ├── it-polako-montaza/
 │   │   ├── SKILL.md                 # kanonsko ponašanje
 │   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
@@ -291,9 +321,15 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate_repo.py
 uvx --from skills-ref==0.1.1 agentskills validate skills/iskristalisi-ideju
 uvx --from skills-ref==0.1.1 agentskills validate skills/pojasni-mi
-uvx --from skills-ref==0.1.1 agentskills validate skills/it-polako-montaza
-uvx --from skills-ref==0.1.1 agentskills validate skills/mesecni-finansijski-presek
+uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/it-polako-montaza
+uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/mesecni-finansijski-presek
 ```
+
+### Verzija
+
+Plugin ima jedan broj verzije: `version` u `.claude-plugin/plugin.json`. Svaka izmena skilla iz plugina (`skills/`) diže verziju plugina, a `metadata.version` u njihovim `SKILL.md` fajlovima mora biti isti taj broj. `validate_repo.py` i testovi padaju ako se razlikuju.
+
+Samostalni skillovi (`samostalni-skillovi/`) nisu deo plugina i imaju sopstvenu verziju u svom `SKILL.md`.
 
 Claude marketplace i plugin možete proveriti komandom:
 
