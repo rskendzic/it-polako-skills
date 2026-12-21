@@ -1,6 +1,6 @@
 ---
 name: postavi-drugi-mozak
-description: Postavlja lični „drugi mozak" na laptopu čoveka koji nije programer — folder sa beleškama u markdownu po uzoru na vault Steph Ango (kepano), sa AGENTS.md pravilima za agenta, Home beleškom, šablonima i sinhronizacijom koju čovek izabere (OneDrive, Google Drive, iCloud ili lokalno), bez git-a. Koristi kad korisnik traži da mu se postavi drugi mozak, sistem za beleške, lična baza znanja ili Obsidian vault, ili kaže „hoću da agent pamti moje beleške". Ne koristi za sređivanje postojećeg vaulta po drugom sistemu, za timsku wiki bazu ni za vektorsku pretragu.
+description: Postavlja lični drugi mozak, folder beleški koji dele čovek i agent. Koristi kad neko traži sistem beleški, ličnu bazu znanja ili Obsidian vault. Kepano struktura, sinhronizacija po izboru, bez git-a.
 license: MIT
 metadata:
   author: IT Polako
