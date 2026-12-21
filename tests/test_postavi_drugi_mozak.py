@@ -22,7 +22,7 @@ def raspakuj(tekst: str) -> dict[str, str]:
 class PaketTests(unittest.TestCase):
     def test_paket_je_azuran(self) -> None:
         result = subprocess.run(
-            [sys.executable, str(SKILL / "scripts" / "napravi_paket.py"), "--provera"],
+            [sys.executable, str(ROOT / "scripts" / "paket_drugi_mozak.py"), "--provera"],
             capture_output=True,
             text=True,
             check=False,

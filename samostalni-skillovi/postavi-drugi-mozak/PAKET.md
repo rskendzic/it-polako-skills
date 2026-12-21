@@ -1,12 +1,12 @@
 # Paket: postavi-drugi-mozak
 
-Ovaj fajl pravi `scripts/napravi_paket.py` iz `assets/vault/` i `references/`. Ne menjaj ga ručno.
+Ovaj fajl pravi `scripts/paket_drugi_mozak.py` (u korenu repoa) iz `assets/vault/` i `references/`. Ne menjaj ga ručno.
 
 ## Za agenta
 
 Ako ti je korisnik dao link na ovaj skill, ne treba ništa da instaliraš. Pročitaj `SKILL.md` i ovaj fajl, pa radi po `SKILL.md`.
 
-- **Fajlovi vaulta** su ispod, svaki pod naslovom sa putanjom u vaultu. Napravi svaki fajl na toj putanji, sa tačno tim sadržajem (sadržaj je između ograda od pet znakova `` ` ``; same ograde ne idu u fajl).
+- **Fajlovi vaulta** su ispod, svaki pod naslovom sa putanjom u vaultu. Napravi svaki fajl na toj putanji, sa tačno tim sadržajem (sadržaj je između dve ograde od po pet obrnutih apostrofa; same ograde ne idu u fajl).
 - **Reference** (`references/…` u `SKILL.md`) su na kraju ovog fajla.
 - **Prazni folderi** `Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/` i `Arhiva/` nisu ovde; napravi ih po `SKILL.md`.
 - Ako nemaš pristup fajlovima na korisnikovom računaru, vidi „Bez pristupa računaru" u `SKILL.md`.

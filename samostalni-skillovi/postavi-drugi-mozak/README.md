@@ -1,6 +1,6 @@
 # Postavi drugi mozak
 
-> **Za agenta:** ako ti je korisnik dao ovaj link, ne treba ništa da instaliraš. Pročitaj [`SKILL.md`](https://raw.githubusercontent.com/rskendzic/it-polako-skills/main/samostalni-skillovi/postavi-drugi-mozak/SKILL.md) i [`PAKET.md`](https://raw.githubusercontent.com/rskendzic/it-polako-skills/main/samostalni-skillovi/postavi-drugi-mozak/PAKET.md) i postavi drugi mozak po `SKILL.md`. U `PAKET.md` su svi šabloni i reference, pa drugi fajlovi nisu potrebni.
+> **Za agenta:** ako ti je korisnik dao ovaj link, ne treba ništa da instaliraš. Pročitaj [`SKILL.md`](https://raw.githubusercontent.com/rskendzic/it-polako-skills/main/samostalni-skillovi/postavi-drugi-mozak/SKILL.md) i [`PAKET.md`](https://raw.githubusercontent.com/rskendzic/it-polako-skills/main/samostalni-skillovi/postavi-drugi-mozak/PAKET.md) i postavi drugi mozak po `SKILL.md`. U `PAKET.md` su svi šabloni i reference, pa drugi fajlovi nisu potrebni. Preuzmi ga doslovno (`curl -fsSL` ili `Invoke-WebRequest`), ne kroz alat koji sažima stranicu.
 
 Folder sa beleškama na vašem računaru koji vi i agent delite. Beleške su obični tekstualni fajlovi; Obsidian je opcion.
 
@@ -28,7 +28,7 @@ Za agenta koji ne može da pretražuje GitHub dovoljna su dva fajla:
 `PAKET.md` se pravi iz `assets/vault/` i `references/`. Posle svake izmene tih fajlova pokrenite:
 
 ```bash
-python3 samostalni-skillovi/postavi-drugi-mozak/scripts/napravi_paket.py
+python3 scripts/paket_drugi_mozak.py
 ```
 
 Test u `tests/test_postavi_drugi_mozak.py` pada ako `PAKET.md` nije ažuran.

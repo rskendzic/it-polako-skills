@@ -377,7 +377,7 @@ it-polako-skills/
 │   └── postavi-drugi-mozak/
 │       ├── README.md                # „Za agenta": rad sa linka bez instalacije
 │       ├── SKILL.md                 # kanonsko ponašanje
-│       ├── PAKET.md                 # svi šabloni i reference u jednom fajlu, pravi ga scripts/napravi_paket.py
+│       ├── PAKET.md                 # svi šabloni i reference u jednom fajlu, pravi ga scripts/paket_drugi_mozak.py
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
 │       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, O meni, kategorije, šabloni, Obsidian podešavanja
 │       └── references/              # uvodni razgovor, povratak u novom razgovoru, sinhronizacija

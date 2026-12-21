@@ -44,7 +44,12 @@ Sve to postoji kao gotovi fajlovi u `assets/vault/` ovog skilla. Razreši putanj
 
 ### Rad sa linka, bez instalacije
 
-Skill se koristi jednom: posle postavljanja pravila žive u `AGENTS.md` u vaultu. Zato ga ne treba instalirati. Ako ti je korisnik dao samo link, pročitaj ovaj `SKILL.md` i `PAKET.md` iz istog foldera: u `PAKET.md` su svi fajlovi iz `assets/vault/` i `references/`, svaki pod naslovom sa putanjom. Gde ovde piše „kopiraj iz `assets/vault/`" ili „pročitaj `references/…`", uzmi to iz `PAKET.md`. Ne izmišljaj fajl koji nisi pročitao; ako ne možeš da pročitaš `PAKET.md`, reci to korisniku.
+Skill se koristi jednom: posle postavljanja pravila žive u `AGENTS.md` u vaultu. Zato ga ne treba instalirati. Ako ti je korisnik dao samo link, pročitaj ovaj `SKILL.md` i `PAKET.md` iz istog foldera: u `PAKET.md` su svi fajlovi iz `assets/vault/` i `references/`, svaki pod naslovom sa putanjom. Gde ovde piše „kopiraj iz `assets/vault/`" ili „pročitaj `references/…`", uzmi to iz `PAKET.md`. Šabloni moraju biti doslovni, a alati za čitanje weba često vraćaju sažetak. Zato `PAKET.md` preuzmi kao sirov tekst, komandom na računaru:
+
+- macOS i Linux: `curl -fsSL <link> -o PAKET.md`
+- Windows (PowerShell): `Invoke-WebRequest <link> -OutFile PAKET.md`
+
+Link je sirov (`raw.githubusercontent.com/…/PAKET.md`), naveden u `README.md` skilla. Preuzeti fajl drži van vaulta (npr. u privremenom folderu) i obriši ga posle postavljanja. Ne izmišljaj fajl koji nisi doslovno pročitao; ako ne možeš da dobiješ sirov tekst, reci to korisniku.
 
 ### Bez pristupa računaru
 
@@ -195,15 +200,7 @@ Postavljanje je gotovo tek kad čovek nađe svoju belešku u **novom** razgovoru
 
 ## Pretraga
 
-Bez vektorske baze. Beleške su tekst:
-
-- macOS i Linux: `rg -il "<reč>" -g '!Sabloni/**' -g '!Kategorije/**' -g '!AGENTS.md' -g '!Home.md' "<vault>"`, a ako `rg` ne postoji, `grep -ril --include='*.md' --exclude-dir=Sabloni --exclude-dir=Kategorije --exclude-dir=.obsidian --exclude=AGENTS.md --exclude=Home.md "<reč>" "<vault>"`.
-- Windows (PowerShell): `Get-ChildItem "<vault>" -Recurse -Filter *.md | Where-Object { $_.FullName -notmatch '\\(Sabloni|Kategorije)\\' -and $_.Name -notin 'AGENTS.md','Home.md' } | Select-String -Pattern "<reč>" -List`.
-- Šabloni, kategorije, `AGENTS.md` i `Home.md` su isključeni jer sadrže reči kao „sastanak" i „projekat", pa bi zatrpali svaki rezultat.
-- Po svojstvima: traži red u frontmatter-u, npr. `categories:` pa `[[Projekti]]`, ili `status: aktivan`.
-- Srpske reči imaju padeže: traži koren („sastan", „Marko"), ne celu reč.
-
-Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja. Za „koji su mi projekti aktivni" bez Obsidian-a traži `[[Projekti]]` pa `status: aktivan` u istim fajlovima.
+Bez vektorske baze; beleške su tekst. Komande za macOS, Linux i Windows, i šta se isključuje iz pretrage, su u odeljku „Pretraga" u `assets/vault/AGENTS.md`; koristi ih i tokom postavljanja. Srpske reči imaju padeže, pa traži koren („sastan"), ne celu reč.
 
 ## Zabranjeno
 
