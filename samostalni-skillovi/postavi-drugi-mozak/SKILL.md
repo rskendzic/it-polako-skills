@@ -42,6 +42,17 @@ Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
 
 Sve to postoji kao gotovi fajlovi u `assets/vault/` ovog skilla. Razreši putanju do direktorijuma ovog skilla i kopiraj odatle.
 
+### Rad sa linka, bez instalacije
+
+Skill se koristi jednom: posle postavljanja pravila žive u `AGENTS.md` u vaultu. Zato ga ne treba instalirati. Ako ti je korisnik dao samo link, pročitaj ovaj `SKILL.md` i `PAKET.md` iz istog foldera: u `PAKET.md` su svi fajlovi iz `assets/vault/` i `references/`, svaki pod naslovom sa putanjom. Gde ovde piše „kopiraj iz `assets/vault/`" ili „pročitaj `references/…`", uzmi to iz `PAKET.md`. Ne izmišljaj fajl koji nisi pročitao; ako ne možeš da pročitaš `PAKET.md`, reci to korisniku.
+
+### Bez pristupa računaru
+
+Ako radiš u pregledaču ili aplikaciji koja ne može da piše u fajlove na korisnikovom računaru (običan chat bez foldera), ne pretvaraj se da si postavio vault. Reci to jednom rečenicom i ponudi jedno od dva:
+
+1. **Gotov folder za preuzimanje:** ako možeš da praviš fajlove (npr. izvršavanje koda), napravi ceo vault po ovom skillu sa prvom beleškom, spakuj ga kao `Drugi mozak.zip` i daj korisniku da ga preuzme i raspakuje u Dokumente. Sinhronizaciju i proveru u novom razgovoru onda radi agent na računaru.
+2. **Agent na računaru:** reci mu da isti link nalepi u agenta koji radi sa folderom (Claude desktop sa Cowork-om, Claude Code, Codex, Gemini CLI, Cursor).
+
 ### Zašto baš ovako (kepano model)
 
 - **Folderi po poreklu, ne po temi.** Folder kaže *odakle* je beleška (moja, iz sveta, isečak, dnevna), nikad *o čemu* je. Tema i vrsta su u svojstvima, pa se beleška nikad ne seli kad projekat završi.

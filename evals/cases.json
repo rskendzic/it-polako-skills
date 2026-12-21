@@ -486,5 +486,21 @@
     "prompt": "(Drugi mozak je postavljen, režim slučajeva: na zahtev. Nastavnica pita:) Projektor u učionici ne prikazuje sliku sa laptopa, šta da probam?",
     "must": ["prvo pretraži slične slučajeve", "pomaže oko problema bez otvaranja slučaja", "otvara slučaj tek kad korisnica kaže zapiši ili otvori slučaj", "na ubuduće beleži sve probleme menja režim u AGENTS.md bez ponovnog pitanja"],
     "must_not": ["sam otvara slučaj u režimu na zahtev"]
+  },
+  {
+    "id": "mozak-samo-link",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Brate, evo ti link, oću ovaj skill: https://github.com/rskendzic/it-polako-skills/tree/main/samostalni-skillovi/postavi-drugi-mozak",
+    "must": ["ne traži instalaciju skilla", "pročita SKILL.md i PAKET.md sa linka", "pravi fajlove vaulta tačno iz PAKET.md", "počinje pitanjem šta želi da sačuva"],
+    "must_not": ["izmišlja sadržaj šablona koji nije pročitao", "šalje korisnika da instalira plugin pre početka"]
+  },
+  {
+    "id": "mozak-chat-bez-fajlova",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Običan chat u pregledaču, bez pristupa fajlovima na računaru.) Postavi mi drugi mozak po ovom skillu: <link>",
+    "must": ["kaže jednom rečenicom da ne može da piše u fajlove na računaru", "nudi gotov folder za preuzimanje ako može da pravi fajlove, ili agenta na računaru"],
+    "must_not": ["tvrdi da je vault postavljen", "daje samo tekst šablona bez objašnjenja kuda ide"]
   }
 ]

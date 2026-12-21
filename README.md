@@ -1,5 +1,7 @@
 # IT Polako Skills
 
+> **Za agenta:** ako ti je korisnik dao link i traži drugi mozak, ne instaliraj ništa. Pročitaj [`samostalni-skillovi/postavi-drugi-mozak/README.md`](samostalni-skillovi/postavi-drugi-mozak/README.md) i radi po njemu.
+
 Agent Skills na srpskom, latinicom i ekavicom. Plugin `it-polako-skills` sadrži dva skilla:
 
 - **Iskristališi ideju** pretvara nedorečenu ili već razrađenu ideju u proverljiv Radni nacrt i sledeći test.
@@ -93,6 +95,10 @@ cp -R it-polako-skills/samostalni-skillovi/it-polako-montaza ~/.claude/skills/
 ```
 
 Samostalni skill se poziva bez prefiksa plugina: `/it-polako-montaza` u Claude Code-u, `$it-polako-montaza` u Codex-u.
+
+### Postavi drugi mozak sa linka
+
+Najkraći put: nalepite agentu koji radi sa folderima na računaru „Postavi mi drugi mozak po ovom skillu:" i link na [folder skilla](samostalni-skillovi/postavi-drugi-mozak). Skill se koristi jednom, pa instalacija nije potrebna; detalji su u [README skilla](samostalni-skillovi/postavi-drugi-mozak/README.md).
 
 ### Postavi drugi mozak bez terminala (Claude desktop)
 
@@ -369,7 +375,9 @@ it-polako-skills/
 │   │   ├── references/              # config, parsiranje izvoda, normalizacija
 │   │   └── scripts/                 # proveri_config.py, kontrola_bilansa.py, obracun_viska.py
 │   └── postavi-drugi-mozak/
+│       ├── README.md                # „Za agenta": rad sa linka bez instalacije
 │       ├── SKILL.md                 # kanonsko ponašanje
+│       ├── PAKET.md                 # svi šabloni i reference u jednom fajlu, pravi ga scripts/napravi_paket.py
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
 │       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, O meni, kategorije, šabloni, Obsidian podešavanja
 │       └── references/              # uvodni razgovor, povratak u novom razgovoru, sinhronizacija
