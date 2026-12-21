@@ -14,7 +14,7 @@ from typing import NoReturn
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_SKILLS = {"iskristalisi-ideju", "pojasni-mi"}
-STANDALONE_SKILLS = {"it-polako-montaza", "mesecni-finansijski-presek"}
+STANDALONE_SKILLS = {"it-polako-montaza", "mesecni-finansijski-presek", "postavi-drugi-mozak"}
 EXPECTED_SKILLS = PLUGIN_SKILLS | STANDALONE_SKILLS
 PLUGIN_DIR = "skills"
 STANDALONE_DIR = "samostalni-skillovi"
@@ -230,7 +230,7 @@ def main() -> int:
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"Puklo je: {error}", file=sys.stderr)
         return 1
-    print("Prolazi: 4 skilla, plugin, Codex metapodaci, evalovi, HLG pomoćnik, offline HTML, kontrola bilansa i obračun viška.")
+    print("Prolazi: 5 skillova, plugin, Codex metapodaci, evalovi, HLG pomoćnik, offline HTML, kontrola bilansa i obračun viška.")
     return 0
 
 

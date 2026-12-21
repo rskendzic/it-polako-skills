@@ -1,14 +1,17 @@
 # IT Polako Skills
 
+> **Za agenta:** ako ti je korisnik dao link i traži drugi mozak, ne instaliraj ništa. Pročitaj [`samostalni-skillovi/postavi-drugi-mozak/README.md`](samostalni-skillovi/postavi-drugi-mozak/README.md) i radi po njemu.
+
 Agent Skills na srpskom, latinicom i ekavicom. Plugin `it-polako-skills` sadrži dva skilla:
 
 - **Iskristališi ideju** pretvara nedorečenu ili već razrađenu ideju u proverljiv Radni nacrt i sledeći test.
 - **Pojasni mi** pretvara konkretan izvor u samostalnu interaktivnu HTML Mapu razumevanja.
 
-U repou su i dva samostalna skilla, koja nisu deo plugina i instaliraju se ručno (vidi [Samostalni skillovi](#samostalni-skillovi)):
+U repou su i tri samostalna skilla, koja nisu deo plugina i instaliraju se ručno (vidi [Samostalni skillovi](#samostalni-skillovi)):
 
 - **IT Polako montaža** montira IT Polako klip od originalnog 4K HLG snimka do proverenog završnog fajla, u izgledu serijala.
 - **Mesečni finansijski presek** zatvara prethodni mesec iz bankovnih izvoda po vašem config-u: kontrola bilansa, kategorije, normalizacija i izveštaj, sa zapisom ili bez njega.
+- **Postavi drugi mozak** postavlja lični folder sa beleškama koji vi i agent delite, po uzoru na vault Steph Ango, sa sinhronizacijom koju izaberete i bez git-a.
 
 Skill nije poseban program koji pokrećete u terminalu. Instalirate ga u Claude Code, Codex ili drugi podržani agent, a zatim ga pozovete u razgovoru.
 
@@ -61,7 +64,7 @@ Za Claude Code kroz otvoreni Agent Skills format umesto plugin-a zamenite `codex
 
 ### Samostalni skillovi
 
-`it-polako-montaza` i `mesecni-finansijski-presek` su u folderu `samostalni-skillovi/`, van plugina. Plugin i podrazumevani `skills add` ih ne instaliraju. Instalirajte samo onaj koji vam treba.
+`it-polako-montaza`, `mesecni-finansijski-presek` i `postavi-drugi-mozak` su u folderu `samostalni-skillovi/`, van plugina. Plugin i podrazumevani `skills add` ih ne instaliraju. Instalirajte samo onaj koji vam treba.
 
 Kroz `skills` CLI, uz `--full-depth`:
 
@@ -74,7 +77,14 @@ npx --yes skills@1.5.26 add rskendzic/it-polako-skills \
   --yes
 ```
 
-Za Claude Code zamenite `codex` sa `claude-code`, a za finansijski presek `it-polako-montaza` sa `mesecni-finansijski-presek`.
+Gemini CLI instalira samostalni skill direktno iz repoa:
+
+```bash
+gemini skills install https://github.com/rskendzic/it-polako-skills.git \
+  --path samostalni-skillovi/postavi-drugi-mozak
+```
+
+Za Claude Code zamenite `codex` sa `claude-code`, a za finansijski presek ili drugi mozak `it-polako-montaza` sa `mesecni-finansijski-presek` ili `postavi-drugi-mozak`.
 
 Ručno, kopiranjem foldera u lične skillove Claude Code-a:
 
@@ -85,6 +95,29 @@ cp -R it-polako-skills/samostalni-skillovi/it-polako-montaza ~/.claude/skills/
 ```
 
 Samostalni skill se poziva bez prefiksa plugina: `/it-polako-montaza` u Claude Code-u, `$it-polako-montaza` u Codex-u.
+
+### Postavi drugi mozak sa linka
+
+Najkraći put: nalepite agentu koji radi sa folderima na računaru „Postavi mi drugi mozak po ovom skillu:" i link na [folder skilla](samostalni-skillovi/postavi-drugi-mozak). Skill se koristi jednom, pa instalacija nije potrebna; detalji su u [README skilla](samostalni-skillovi/postavi-drugi-mozak/README.md).
+
+### Postavi drugi mozak bez terminala (Claude desktop)
+
+Za ljude koji ne koriste terminal. Preduslov: Claude nalog sa planom koji uključuje Cowork i Claude desktop aplikacija na Mac-u ili Windowsu, jer samo ona radi sa folderom na računaru.
+
+1. Preuzmite `postavi-drugi-mozak.zip` sa stranice [Releases](https://github.com/rskendzic/it-polako-skills/releases) ovog repoa. Ne raspakujte ga.
+   <!-- slika ekrana: Releases, fajl postavi-drugi-mozak.zip -->
+2. U Claude-u otvorite **Settings → Capabilities** i uključite **Code execution and file creation** (u novijem izgledu „Create and edit files"). Bez toga skill ne radi.
+   <!-- slika ekrana: Settings → Capabilities, uključen prekidač -->
+3. U bočnoj traci kliknite **Plugins** → **Add** → **Upload plugin** i izaberite ZIP. Ako bočna traka još pokazuje **Customize**: Customize → Skills → **+** → Create skill → **Upload a skill**.
+   <!-- slika ekrana: Upload plugin / Upload a skill -->
+4. Proverite da je skill uključen u spisku.
+   <!-- slika ekrana: skill u spisku, uključen -->
+5. U desktop aplikaciji otvorite **Cowork**, u polju za poruku dodajte folder Dokumenti (dugme za folder) i napišite: „Postavi mi drugi mozak."
+   <!-- slika ekrana: Cowork, dodat folder, prva poruka -->
+6. Sutradan: nov razgovor u Cowork-u, dodajte folder **Drugi mozak** i pitajte „Šta sam zabeležio o …?". Agent treba da odgovori i kaže iz koje beleške.
+   <!-- slika ekrana: nov razgovor, odgovor sa imenom beleške -->
+
+Na Team i Enterprise planovima skillove i izvršavanje koda uključuje vlasnik organizacije. Postupak je po [uputstvu Claude-a za skillove](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ### Lokalni razvoj Claude plugin-a
 
@@ -126,6 +159,10 @@ Montiraj klip iz ovog foldera. Original je u assets/source/, beleške u producti
 Zatvori septembar. Config je u ~/Finansije/finansije.config.yaml.
 ```
 
+```text
+/postavi-drugi-mozak
+```
+
 ### Codex
 
 ```text
@@ -150,7 +187,11 @@ Montiraj klip iz ovog foldera i prijavi šta nije provereno.
 $mesecni-finansijski-presek postavi
 ```
 
-Codex može automatski da izabere `iskristalisi-ideju`. `pojasni-mi`, `it-polako-montaza` i `mesecni-finansijski-presek` zahtevaju eksplicitan poziv, jer čitaju konkretan ili privatan izvor i prave fajl.
+```text
+$postavi-drugi-mozak
+```
+
+Codex može automatski da izabere `iskristalisi-ideju`. `postavi-drugi-mozak` se takođe bira automatski kad tražite sistem za beleške. `pojasni-mi`, `it-polako-montaza` i `mesecni-finansijski-presek` zahtevaju eksplicitan poziv, jer čitaju konkretan ili privatan izvor i prave fajl.
 
 ## Šta dobijate
 
@@ -226,6 +267,28 @@ Usput:
 
 Skriptovi koriste samo standardnu biblioteku. Za config u YAML-u potreban je PyYAML; config u JSON-u radi i bez njega. Ne daje investicione savete.
 
+### Postavi drugi mozak
+
+Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda računar (operativni sistem, postojeći vault, instalirane servise za sinhronizaciju, imena foldera), pa postavi kratka pitanja, jedno po jedno. Svako ima predložen odgovor, pa je najčešće dovoljno reći „da" ili ispraviti jednu reč. Prvi deo je o vama: čime se bavite, na čemu radite ovih dana, sa kim radite i šta agent ne sme da dira. Od toga nastaju beleška „O meni", do dve dodatne kategorije po zanimanju i prve beleške u Projektima i Ljudima, pa folder nije prazan prvog dana. Zatim napravi:
+
+- `AGENTS.md` sa pravilima za svakog agenta: gde šta ide, imena beleški, svojstva, linkovi, pretraga i šta sme sam, a za šta pita. `CLAUDE.md` i `GEMINI.md` samo upućuju na njega, pa Claude Code, Codex, Cursor, Gemini CLI i Antigravity čitaju ista pravila;
+- `Home.md` kao ulaz, sa aktivnim projektima i skoro dodatim beleškama koje održava agent, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
+- foldere po poreklu beleške (`Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/`, `Arhiva/`), ne po temi. Tema i vrsta su u svojstvima.
+
+Posle postavljanja agent radi po pravilima iz `AGENTS.md`:
+
+- **Slučajevi:** problem postaje beleška (predmet, simptom, šta je probano, šta je pomoglo, uzrok), i kad agent ništa ne uradi: automatski za zanimanja gde se problemi ponavljaju (serviser, tehničar, održavanje), ostalima kad kažu „zapiši". Za novi problem agent prvo traži slične, a na kraju pita samo: rešeno ili ne, šta je pomoglo i šta je bio uzrok. Neodgovoren slučaj ostaje otvoren do sledećeg razgovora.
+- **Učenje iz ispravki:** ispravka ide u „Zapažanja"; kad se ponovi, agent pita da li da postane pravilo u „Kako volim da se radi".
+- **Izveštaji:** nedeljni pregled i mesečna analiza slučajeva po uzroku, sa predlogom kako da se spreči uzrok.
+
+Agent takođe upiše kratak zapis svakog razgovora u dnevnu belešku (tema, odluke, šta je otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz vašu potvrdu. Pošto agent sam ne zna da je prošao mesec, pri postavljanju nudi podsetnik u kalendaru ili zakazan zadatak.
+
+Postavljanje počinje jednim pitanjem: „Šta želiš da sačuvaš da ti bude pri ruci sledeći put?" Agent odmah zapiše tu jednu stvar, pokaže gde je i nađe je pretragom. Ostala pitanja (o vama, telefon, sinhronizacija) mogu i kasnije. Postavljanje se završava proverom u **novom** razgovoru u istom folderu: „Šta sam zabeležio o …?", a agent mora da kaže i iz koje beleške. Kako se isti folder otvara u kojem agentu, piše u [references/povratak.md](samostalni-skillovi/postavi-drugi-mozak/references/povratak.md).
+
+Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion: prikazi po kategorijama rade samo u njemu, a bez njega je pregled `Home.md`. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
+
+Struktura je po uzoru na [kepano-obsidian](https://github.com/kepano/kepano-obsidian) (MIT); šabloni i pravila su napisani iznova, na srpskom.
+
 ## Probajte primer bez agenta
 
 Repo sadrži potpuno sintetički ugovor i očekivani HTML:
@@ -279,6 +342,10 @@ Koristi se samo uz originalni snimak, produkcione beleške ili scenario, vizueln
 
 Koristi se za lični budžet iz bankovnih izvoda. Ne koristi se za poslovno knjigovodstvo, poreske prijave ni investicione savete. Izvori su samo za čitanje, a ništa se ne upisuje bez odobrenja.
 
+### Postavi drugi mozak
+
+Koristi se za nov lični sistem beleški. Ne koristi se za sređivanje postojećeg vaulta po drugom sistemu, timsku wiki bazu ni vektorsku pretragu. Postojeće beleške ne premešta, ne preimenuje i ne čita.
+
 ## Arhitektura
 
 ```text
@@ -301,12 +368,19 @@ it-polako-skills/
 │   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
 │   │   ├── references/              # izgled, efekti, motion graphic, transkript i rez, HLG, ograničeno okruženje
 │   │   └── scripts/hlg_boje.py
-│   └── mesecni-finansijski-presek/
+│   ├── mesecni-finansijski-presek/
+│   │   ├── SKILL.md                 # kanonsko ponašanje
+│   │   ├── agents/openai.yaml       # Codex/ChatGPT prikaz
+│   │   ├── assets/                  # config šabloni, šablon izveštaja i zapisa
+│   │   ├── references/              # config, parsiranje izvoda, normalizacija
+│   │   └── scripts/                 # proveri_config.py, kontrola_bilansa.py, obracun_viska.py
+│   └── postavi-drugi-mozak/
+│       ├── README.md                # „Za agenta": rad sa linka bez instalacije
 │       ├── SKILL.md                 # kanonsko ponašanje
+│       ├── PAKET.md                 # svi šabloni i reference u jednom fajlu, pravi ga scripts/paket_drugi_mozak.py
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│       ├── assets/                  # config šabloni, šablon izveštaja i zapisa
-│       ├── references/              # config, parsiranje izvoda, normalizacija
-│       └── scripts/                 # proveri_config.py, kontrola_bilansa.py, obracun_viska.py
+│       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, O meni, kategorije, šabloni, Obsidian podešavanja
+│       └── references/              # uvodni razgovor, povratak u novom razgovoru, sinhronizacija
 ├── examples/                        # samo sintetički primeri
 ├── evals/                           # obavezna i zabranjena ponašanja
 └── tests/
@@ -323,6 +397,7 @@ uvx --from skills-ref==0.1.1 agentskills validate skills/iskristalisi-ideju
 uvx --from skills-ref==0.1.1 agentskills validate skills/pojasni-mi
 uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/it-polako-montaza
 uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/mesecni-finansijski-presek
+uvx --from skills-ref==0.1.1 agentskills validate samostalni-skillovi/postavi-drugi-mozak
 ```
 
 ### Verzija

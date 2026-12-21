@@ -1,0 +1,17 @@
+{
+  "types": {
+    "categories": "multitext",
+    "type": "multitext",
+    "status": "text",
+    "tags": "tags",
+    "created": "date",
+    "start": "date",
+    "date": "date",
+    "people": "multitext",
+    "org": "multitext",
+    "topics": "multitext",
+    "author": "multitext",
+    "url": "text",
+    "rating": "number"
+  }
+}

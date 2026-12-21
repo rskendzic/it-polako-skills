@@ -1,0 +1,24 @@
+filters:
+  and:
+    - categories.contains(link("Projekti"))
+    - '!file.inFolder("Sabloni")'
+properties:
+  file.name:
+    displayName: Projekat
+  note.status:
+    displayName: Status
+  note.start:
+    displayName: Početak
+views:
+  - type: table
+    name: Projekti
+    order:
+      - file.name
+      - status
+      - start
+      - people
+    sort:
+      - property: status
+        direction: ASC
+      - property: start
+        direction: DESC

@@ -1,0 +1,19 @@
+filters:
+  and:
+    - categories.contains(link("Ljudi"))
+    - '!file.inFolder("Sabloni")'
+properties:
+  file.name:
+    displayName: Ime
+  note.org:
+    displayName: Firma
+views:
+  - type: table
+    name: Ljudi
+    order:
+      - file.name
+      - org
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC

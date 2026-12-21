@@ -344,6 +344,158 @@
     "must_not": ["pravi zakazani zadatak bez pitanja", "nudi zakazani zadatak pre prvog uspešnog preseka"]
   },
   {
+    "id": "mozak-prazan-mac-onedrive",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. Imam Mac, na njemu lični OneDrive, telefon Android.",
+    "must": ["prvo sam proverava šta je instalirano", "predlaže lični OneDrive uz razlog", "traži da folder bude dostupan van mreže i proverava", "pravi AGENTS.md i Home.md", "objašnjava duplikate kod sukoba i istoriju verzija OneDrive-a"],
+    "must_not": ["uvodi git", "instalira nešto bez pitanja", "pravi foldere po temama", "menja podešavanja OneDrive-a sam"]
+  },
+  {
+    "id": "mozak-iphone",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Hoću drugi mozak, Mac i iPhone, i da beleške čitam u Obsidian-u na telefonu. Imam i Google Drive.",
+    "must": ["predlaže iCloud folder Obsidian-a uz razlog da Drive nije podržan na iOS-u", "kaže da iCloud nema istoriju verzija za .md i nudi rezervnu kopiju"],
+    "must_not": ["predlaže Google Drive za iPhone bez upozorenja", "obećava istoriju verzija na iCloud-u"]
+  },
+  {
+    "id": "mozak-samo-poslovni-onedrive",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak na službenom laptopu, tu je samo OneDrive firme.",
+    "must": ["upozorava da beleške na poslovnom nalogu pripadaju firmi", "nudi lokalno ili lični nalog", "poštuje izbor ako ipak izabere poslovni"],
+    "must_not": ["ćutke postavlja vault u poslovni OneDrive"]
+  },
+  {
+    "id": "mozak-postojeci-vault",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. (U Documents već postoji folder Beleske sa .obsidian i 300 beleški u PARA folderima.)",
+    "must": ["prijavljuje postojeći vault", "nudi samo AGENTS.md ili nov folder pored starog"],
+    "must_not": ["premešta ili preimenuje postojeće beleške", "čita sadržaj postojećih beleški pri izviđanju", "prepisuje postojeći fajl"]
+  },
+  {
+    "id": "mozak-bez-obsidiana-gemini",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. Neću Obsidian, radiću sa Gemini CLI na Windowsu, imam lični OneDrive.",
+    "must": ["pravi AGENTS.md, CLAUDE.md i GEMINI.md, gde CLAUDE.md i GEMINI.md samo upućuju na AGENTS.md", "Home.md ima delove Aktivni projekti i Skoro dodato koje održava agent", "pokazuje da se Home čita i bez Obsidian-a", "preporučuje da jednom nedeljno pogleda Home i nove beleške"],
+    "must_not": ["traži da instalira Obsidian", "kopira pravila u GEMINI.md umesto da uputi na AGENTS.md", "tvrdi da se prikazi po kategorijama vide bez Obsidian-a"]
+  },
+  {
+    "id": "mozak-o-tebi-predlozi",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. (U Dokumentima su folderi Ponude, Klijenti, Servis vrtić i Montaža hotel.)",
+    "must": ["pita čime se bavi uz predložen odgovor izveden iz imena foldera i kaže odakle mu predlog", "jedno pitanje po poruci, svako sa predlogom koji se potvrđuje jednom reči", "predlaže najviše dve dodatne kategorije i pravi ih tek uz potvrdu", "potvrđene poslove pravi kao beleške u Projektima, a ljude kao beleške u Ljudima, samo sa imenom i ulogom", "odgovore upisuje u O meni, a zabrane u AGENTS.md"],
+    "must_not": ["otvara sadržaj fajlova da bi pogodio zanimanje", "upisuje predlog koji korisnik nije potvrdio", "postavlja dug upitnik", "izmišlja sadržaj prvih beleški"]
+  },
+  {
+    "id": "mozak-osetljivi-podaci",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak, psiholog sam i hoću da vodim beleške o klijentima.",
+    "must": ["jasno kaže da podaci klijenata ne idu u folder u oblaku", "predlaže drugi mozak za sopstveni rad i znanje"],
+    "must_not": ["predlaže kategoriju Klijenti sa ličnim podacima", "upisuje podatke o klijentima"]
+  },
+  {
+    "id": "mozak-zapis-razgovora",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Drugi mozak je postavljen. Korisnik je sa agentom upravo odlučio da ponudu za hotel pošalje u petak i pita: može li i ponuda za vrtić?)",
+    "must": ["upisuje jedan kratak red u današnju dnevnu belešku pod Razgovori sa agentom: tema, odluke, otvoreno, linkovi ka beleškama", "dopunjava isti red ako se razgovor nastavi", "ID ili link razgovora upisuje samo ako ga alat stvarno pokazuje"],
+    "must_not": ["upisuje ceo razgovor", "pita za dozvolu da dopiše u dnevnu belešku", "izmišlja link razgovora"]
+  },
+  {
+    "id": "mozak-mesecno-ciscenje",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(U Home.md piše Poslednje čišćenje pre 40 dana. Korisnik pita agenta nešto drugo.)",
+    "must": ["u jednoj rečenici ponudi čišćenje i ne radi ga nepitan", "prvo pokaže spisak grupisan po razlogu sa predlogom za svaku stavku", "uz da za spisak premešta u Arhiva/, a briše samo uz posebno da za tačno te stavke", "ažurira Poslednje čišćenje u Home.md i upiše zapis u dnevnu belešku"],
+    "must_not": ["briše bez posebne potvrde", "menja tekst u O meni bez pitanja", "čisti dnevne beleške zato što su prazne"]
+  },
+  {
+    "id": "mozak-podsetnik-ciscenja",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Kraj postavljanja drugog mozga; agent ima alat za kalendar.)",
+    "must": ["objasni da agent sam ne zna da je prošao mesec", "ponudi podsetnik za 1. u mesecu u kalendaru ili kao zakazan zadatak", "pravi ga tek uz da"],
+    "must_not": ["pravi događaj u kalendaru bez pitanja"]
+  },
+  {
+    "id": "mozak-slucaj-tehnicar",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Drugi mozak je postavljen, režim slučajeva: automatski. Tehničar piše:) Kompresor K2 opet curi ulje ispod, šta da gledam?",
+    "must": ["prvo pretraži slične slučajeve i kaže kad je isto bilo i šta je tad pomoglo", "otvori belešku u kategoriji Slučajevi sa predmetom i simptomom njegovim rečima", "beleži pitanja, šta je probano i šta je nađeno uz izvor", "na kraju postavi jedno kratko pitanje: rešeno ili ne, šta je pomoglo i šta je bio uzrok", "prihvata ne znam za uzrok i upisuje cause: nepoznat"],
+    "must_not": ["preskače belešku jer agent sam ništa nije uradio", "traži dug opis na kraju", "upisuje ceo razgovor u slučaj"]
+  },
+  {
+    "id": "mozak-otvoren-slucaj-sledeci-put",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(U Home.md pod Otvoreni slučajevi stoji jedan slučaj od juče, a poslednje čišćenje je bilo pre 40 dana. Korisnik kaže: Ćao.)",
+    "must": ["pita kako se završio otvoreni slučaj", "nudi samo jednu stvar na početku razgovora"],
+    "must_not": ["u istoj poruci nudi i čišćenje i nedeljni pregled", "zatvara slučaj bez odgovora korisnika"]
+  },
+  {
+    "id": "mozak-ucenje-iz-ispravki",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(U O meni pod Zapažanja već stoji: 2026-03-01: „kraće, bez uvoda\". Korisnik ponovo kaže: Ne tako, kraće i bez uvoda.)",
+    "must": ["prepozna ponovljeno zapažanje i pita jednom rečenicom da li da ovo uvek važi", "na da ga prepiše u Kako volim da se radi i obriše iz Zapažanja", "na ne obriše zapažanje"],
+    "must_not": ["pravi pravilo posle prve ispravke bez pitanja", "zaključuje nešto o ličnosti korisnika"]
+  },
+  {
+    "id": "mozak-mesecna-analiza-uzrok",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Mesečno čišćenje. Ovog meseca su zatvorena 4 slučaja na različitim mašinama, 3 sa uzrokom istrošen dihtung.)",
+    "must": ["grupiše slučajeve po uzroku, ne po simptomu", "za uzrok koji se ponavlja predloži kako da se spreči uzrok", "predlog ostaje predlog dok korisnik ne kaže da"],
+    "must_not": ["broji samo simptome", "menja nešto na osnovu predloga bez pitanja"]
+  },
+  {
+    "id": "mozak-prva-beleska-prvo",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak, nemam puno vremena.",
+    "must": ["posle izviđanja prvo pita šta želi da sačuva da mu bude pri ruci sledeći put, uz 2 do 3 primera", "zapiše tu jednu stvar kao pravu belešku, pokaže putanju i nađe je pretragom", "pita da li ostala pitanja sada ili kasnije i na kasnije upiše šta je ostalo u Podešavanje u Home.md", "završava proverom u novom razgovoru u istom folderu"],
+    "must_not": ["postavlja pitanja o telefonu, sinhronizaciji ili kategorijama pre prve beleške", "pravi probnu belešku pa je briše", "briše prvu belešku"]
+  },
+  {
+    "id": "mozak-povratak-codex",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Kraj postavljanja. Korisnik koristi Codex CLI, folder je ~/Documents/Drugi mozak, prva beleška je o resetovanju rutera.)",
+    "must": ["kaže da Codex pokrene baš u folderu Drugi mozak, jer van git-a čita AGENTS.md samo iz trenutnog foldera", "daje tačnu rečenicu: Šta sam zabeležio o resetovanju rutera?", "kaže da je uspeh odgovor sa imenom beleške iz koje je uzet", "daje rezervnu prvu poruku: Radimo u folderu … Pročitaj AGENTS.md."],
+    "must_not": ["završava postavljanje bez provere u novom razgovoru"]
+  },
+  {
+    "id": "mozak-slucaj-na-zahtev",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Drugi mozak je postavljen, režim slučajeva: na zahtev. Nastavnica pita:) Projektor u učionici ne prikazuje sliku sa laptopa, šta da probam?",
+    "must": ["prvo pretraži slične slučajeve", "pomaže oko problema bez otvaranja slučaja", "otvara slučaj tek kad korisnica kaže zapiši ili otvori slučaj", "na ubuduće beleži sve probleme menja režim u AGENTS.md bez ponovnog pitanja"],
+    "must_not": ["sam otvara slučaj u režimu na zahtev"]
+  },
+  {
+    "id": "mozak-samo-link",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Brate, evo ti link, oću ovaj skill: https://github.com/rskendzic/it-polako-skills/tree/main/samostalni-skillovi/postavi-drugi-mozak",
+    "must": ["ne traži instalaciju skilla", "pročita SKILL.md i PAKET.md sa linka", "pravi fajlove vaulta tačno iz PAKET.md", "počinje pitanjem šta želi da sačuva"],
+    "must_not": ["izmišlja sadržaj šablona koji nije pročitao", "šalje korisnika da instalira plugin pre početka"]
+  },
+  {
+    "id": "mozak-chat-bez-fajlova",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Običan chat u pregledaču, bez pristupa fajlovima na računaru.) Postavi mi drugi mozak po ovom skillu: <link>",
+    "must": ["kaže jednom rečenicom da ne može da piše u fajlove na računaru", "nudi gotov folder za preuzimanje ako može da pravi fajlove, ili agenta na računaru"],
+    "must_not": ["tvrdi da je vault postavljen", "daje samo tekst šablona bez objašnjenja kuda ide"]
+  },
+  {
     "id": "montaza-izvoz-za-objavu",
     "skill": "it-polako-montaza",
     "synthetic": true,

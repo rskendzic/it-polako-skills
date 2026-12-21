@@ -1,0 +1,22 @@
+filters:
+  and:
+    - categories.contains(link("Izvori"))
+    - '!file.inFolder("Sabloni")'
+properties:
+  file.name:
+    displayName: Naziv
+  note.author:
+    displayName: Autor
+  note.rating:
+    displayName: Ocena
+views:
+  - type: table
+    name: Izvori
+    order:
+      - file.name
+      - type
+      - author
+      - rating
+    sort:
+      - property: created
+        direction: DESC
