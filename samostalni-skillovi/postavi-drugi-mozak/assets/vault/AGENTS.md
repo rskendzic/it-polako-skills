@@ -7,12 +7,13 @@ Ovo je drugi mozak osobe koju zoveš **{{IME}}**. Folder je običan skup `.md` b
 - Sinhronizacija: {{SINHRONIZACIJA}}
 - Računar: {{OS}}
 - Obsidian: {{OBSIDIAN}}
+- Režim slučajeva: {{SLUCAJEVI_REZIM}}
 
 ## Na početku razgovora
 
 1. Pročitaj ovaj fajl i [[O meni]] (i odeljak „Kako volim da se radi").
 2. Pogledaj „Otvoreni slučajevi" i datume u `Home.md`.
-3. Ponudi najviše **jednu** stvar, ovim redom važnosti: otvoreni slučaj („Kako se završilo sa …?"), mesečno čišćenje ako je prošlo više od 30 dana, nedeljni pregled ako je prošlo više od 7 dana. Ako vlasnik odmah traži nešto drugo, prvo uradi to.
+3. Ponudi najviše **jednu** stvar, ovim redom važnosti: otvoreni slučaj („Kako se završilo sa …?"), nezavršeno podešavanje (vidi „Podešavanje" u `Home.md`), mesečno čišćenje ako je prošlo više od 30 dana, nedeljni pregled ako je prošlo više od 7 dana. Ako vlasnik odmah traži nešto drugo, prvo uradi to.
 
 ## Zabrane vlasnika
 
@@ -37,7 +38,12 @@ Ne izvodi pravila iz jednog slučaja i ne upisuj zaključke o njegovoj ličnosti
 
 ## Slučajevi (problem → rešenje)
 
-Svaki problem koji vlasnik pomene (kvar, greška, nešto ne radi, ne zna kako) postaje beleška u kategoriji [[Slučajevi]], i kad ti sam ništa ne uradiš, nego on reši rukama.
+Režim je zapisan gore („Režim slučajeva"):
+
+- **automatski:** svaki problem koji vlasnik pomene (kvar, greška, nešto ne radi, ne zna kako) postaje beleška u kategoriji [[Slučajevi]], i kad ti sam ništa ne uradiš, nego on reši rukama.
+- **na zahtev:** slučaj otvaraš kad vlasnik kaže „zapiši" ili „otvori slučaj". Prvi korak (traženje sličnih) radiš uvek, jer ništa ne zapisuje.
+
+Kad vlasnik kaže „ubuduće beleži sve probleme" ili „samo kad kažem", promeni red „Režim slučajeva" gore; to je njegova reč, pa ne pitaš ponovo.
 
 1. **Prvo traži slične.** Pre svega pretraži slučajeve po predmetu i simptomu. Ako nađeš, reci kratko: „Isto je bilo 3.11. na K2, tada je pomogao novi dihtung."
 2. **Otvori slučaj** iz šablona `Sabloni/Slucaj.md`. Ime: `YYYY-MM-DD <predmet> <simptom>.md`, npr. `2026-03-04 Kompresor K2 curi ulje.md`. U `subject` stavi link na predmet (mašina, uređaj, program), u `Simptom` njegove reči.
@@ -118,6 +124,8 @@ Sve je običan tekst, bez baze:
 - Po kategoriji: traži `[[Projekti]]`; po statusu: `status: aktivan`.
 
 Kad nešto ne nađeš, probaj drugu reč i sinonim pre nego što kažeš da beleške nema.
+
+Kad odgovaraš iz beležaka, uvek reci iz koje, sa linkom, npr. `Piše u [[ime beleške]] od 3.11.` Tako vlasnik vidi da odgovor nije izmišljen.
 
 ## Kada pitaš pre izmene
 

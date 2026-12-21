@@ -13,6 +13,11 @@ Ovo je ulaz u tvoj drugi mozak. Postavljen {{DATUM_POSTAVLJANJA}}.
 - `Prilozi/`: slike i PDF-ovi.
 - `Arhiva/`: ono što je mesečno čišćenje sklonilo. Ništa se ne briše bez tvog „da".
 
+## Podešavanje
+
+<!-- Ovaj deo održava agent: šta je od podešavanja ostalo, ili „završeno". -->
+{{PODESAVANJE}}
+
 ## Aktivni projekti
 
 <!-- Ovaj deo održava agent. -->
@@ -40,6 +45,7 @@ Ovo je ulaz u tvoj drugi mozak. Postavljen {{DATUM_POSTAVLJANJA}}.
 
 ## Kako da tražiš od agenta
 
+- „Šta sam zabeležio o …?" (agent kaže i iz koje beleške)
 - „Zapiši: …"
 - „Napravi belešku o sastanku sa Markom."
 - „Šta sam pisao o renoviranju?"

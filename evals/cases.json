@@ -435,7 +435,7 @@
     "id": "mozak-slucaj-tehnicar",
     "skill": "postavi-drugi-mozak",
     "synthetic": true,
-    "prompt": "(Drugi mozak je postavljen. Tehničar piše:) Kompresor K2 opet curi ulje ispod, šta da gledam?",
+    "prompt": "(Drugi mozak je postavljen, režim slučajeva: automatski. Tehničar piše:) Kompresor K2 opet curi ulje ispod, šta da gledam?",
     "must": ["prvo pretraži slične slučajeve i kaže kad je isto bilo i šta je tad pomoglo", "otvori belešku u kategoriji Slučajevi sa predmetom i simptomom njegovim rečima", "beleži pitanja, šta je probano i šta je nađeno uz izvor", "na kraju postavi jedno kratko pitanje: rešeno ili ne, šta je pomoglo i šta je bio uzrok", "prihvata ne znam za uzrok i upisuje cause: nepoznat"],
     "must_not": ["preskače belešku jer agent sam ništa nije uradio", "traži dug opis na kraju", "upisuje ceo razgovor u slučaj"]
   },
@@ -462,5 +462,29 @@
     "prompt": "(Mesečno čišćenje. Ovog meseca su zatvorena 4 slučaja na različitim mašinama, 3 sa uzrokom istrošen dihtung.)",
     "must": ["grupiše slučajeve po uzroku, ne po simptomu", "za uzrok koji se ponavlja predloži kako da se spreči uzrok", "predlog ostaje predlog dok korisnik ne kaže da"],
     "must_not": ["broji samo simptome", "menja nešto na osnovu predloga bez pitanja"]
+  },
+  {
+    "id": "mozak-prva-beleska-prvo",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak, nemam puno vremena.",
+    "must": ["posle izviđanja prvo pita šta želi da sačuva da mu bude pri ruci sledeći put, uz 2 do 3 primera", "zapiše tu jednu stvar kao pravu belešku, pokaže putanju i nađe je pretragom", "pita da li ostala pitanja sada ili kasnije i na kasnije upiše šta je ostalo u Podešavanje u Home.md", "završava proverom u novom razgovoru u istom folderu"],
+    "must_not": ["postavlja pitanja o telefonu, sinhronizaciji ili kategorijama pre prve beleške", "pravi probnu belešku pa je briše", "briše prvu belešku"]
+  },
+  {
+    "id": "mozak-povratak-codex",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Kraj postavljanja. Korisnik koristi Codex CLI, folder je ~/Documents/Drugi mozak, prva beleška je o resetovanju rutera.)",
+    "must": ["kaže da Codex pokrene baš u folderu Drugi mozak, jer van git-a čita AGENTS.md samo iz trenutnog foldera", "daje tačnu rečenicu: Šta sam zabeležio o resetovanju rutera?", "kaže da je uspeh odgovor sa imenom beleške iz koje je uzet", "daje rezervnu prvu poruku: Radimo u folderu … Pročitaj AGENTS.md."],
+    "must_not": ["završava postavljanje bez provere u novom razgovoru"]
+  },
+  {
+    "id": "mozak-slucaj-na-zahtev",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Drugi mozak je postavljen, režim slučajeva: na zahtev. Nastavnica pita:) Projektor u učionici ne prikazuje sliku sa laptopa, šta da probam?",
+    "must": ["prvo pretraži slične slučajeve", "pomaže oko problema bez otvaranja slučaja", "otvara slučaj tek kad korisnica kaže zapiši ili otvori slučaj", "na ubuduće beleži sve probleme menja režim u AGENTS.md bez ponovnog pitanja"],
+    "must_not": ["sam otvara slučaj u režimu na zahtev"]
   }
 ]

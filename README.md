@@ -94,6 +94,25 @@ cp -R it-polako-skills/samostalni-skillovi/it-polako-montaza ~/.claude/skills/
 
 Samostalni skill se poziva bez prefiksa plugina: `/it-polako-montaza` u Claude Code-u, `$it-polako-montaza` u Codex-u.
 
+### Postavi drugi mozak bez terminala (Claude desktop)
+
+Za ljude koji ne koriste terminal. Preduslov: Claude nalog sa planom koji uključuje Cowork i Claude desktop aplikacija na Mac-u ili Windowsu, jer samo ona radi sa folderom na računaru.
+
+1. Preuzmite `postavi-drugi-mozak.zip` sa stranice [Releases](https://github.com/rskendzic/it-polako-skills/releases) ovog repoa. Ne raspakujte ga.
+   <!-- slika ekrana: Releases, fajl postavi-drugi-mozak.zip -->
+2. U Claude-u otvorite **Settings → Capabilities** i uključite **Code execution and file creation** (u novijem izgledu „Create and edit files"). Bez toga skill ne radi.
+   <!-- slika ekrana: Settings → Capabilities, uključen prekidač -->
+3. U bočnoj traci kliknite **Plugins** → **Add** → **Upload plugin** i izaberite ZIP. Ako bočna traka još pokazuje **Customize**: Customize → Skills → **+** → Create skill → **Upload a skill**.
+   <!-- slika ekrana: Upload plugin / Upload a skill -->
+4. Proverite da je skill uključen u spisku.
+   <!-- slika ekrana: skill u spisku, uključen -->
+5. U desktop aplikaciji otvorite **Cowork**, u polju za poruku dodajte folder Dokumenti (dugme za folder) i napišite: „Postavi mi drugi mozak."
+   <!-- slika ekrana: Cowork, dodat folder, prva poruka -->
+6. Sutradan: nov razgovor u Cowork-u, dodajte folder **Drugi mozak** i pitajte „Šta sam zabeležio o …?". Agent treba da odgovori i kaže iz koje beleške.
+   <!-- slika ekrana: nov razgovor, odgovor sa imenom beleške -->
+
+Na Team i Enterprise planovima skillove i izvršavanje koda uključuje vlasnik organizacije. Postupak je po [uputstvu Claude-a za skillove](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
 ### Lokalni razvoj Claude plugin-a
 
 ```bash
@@ -252,11 +271,13 @@ Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda račun
 
 Posle postavljanja agent radi po pravilima iz `AGENTS.md`:
 
-- **Slučajevi:** svaki problem postaje beleška (predmet, simptom, šta je probano, šta je pomoglo, uzrok), i kad agent ništa ne uradi. Za novi problem agent prvo traži slične, a na kraju pita samo: rešeno ili ne, šta je pomoglo i šta je bio uzrok. Neodgovoren slučaj ostaje otvoren do sledećeg razgovora.
+- **Slučajevi:** problem postaje beleška (predmet, simptom, šta je probano, šta je pomoglo, uzrok), i kad agent ništa ne uradi: automatski za zanimanja gde se problemi ponavljaju (serviser, tehničar, održavanje), ostalima kad kažu „zapiši". Za novi problem agent prvo traži slične, a na kraju pita samo: rešeno ili ne, šta je pomoglo i šta je bio uzrok. Neodgovoren slučaj ostaje otvoren do sledećeg razgovora.
 - **Učenje iz ispravki:** ispravka ide u „Zapažanja"; kad se ponovi, agent pita da li da postane pravilo u „Kako volim da se radi".
 - **Izveštaji:** nedeljni pregled i mesečna analiza slučajeva po uzroku, sa predlogom kako da se spreči uzrok.
 
 Agent takođe upiše kratak zapis svakog razgovora u dnevnu belešku (tema, odluke, šta je otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz vašu potvrdu. Pošto agent sam ne zna da je prošao mesec, pri postavljanju nudi podsetnik u kalendaru ili zakazan zadatak.
+
+Postavljanje počinje jednim pitanjem: „Šta želiš da sačuvaš da ti bude pri ruci sledeći put?" Agent odmah zapiše tu jednu stvar, pokaže gde je i nađe je pretragom. Ostala pitanja (o vama, telefon, sinhronizacija) mogu i kasnije. Postavljanje se završava proverom u **novom** razgovoru u istom folderu: „Šta sam zabeležio o …?", a agent mora da kaže i iz koje beleške. Kako se isti folder otvara u kojem agentu, piše u [references/povratak.md](samostalni-skillovi/postavi-drugi-mozak/references/povratak.md).
 
 Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion: prikazi po kategorijama rade samo u njemu, a bez njega je pregled `Home.md`. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
 
@@ -351,7 +372,7 @@ it-polako-skills/
 │       ├── SKILL.md                 # kanonsko ponašanje
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
 │       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, O meni, kategorije, šabloni, Obsidian podešavanja
-│       └── references/              # uvodni razgovor; sinhronizacija: putanje, van mreže, verzije, sukobi
+│       └── references/              # uvodni razgovor, povratak u novom razgovoru, sinhronizacija
 ├── examples/                        # samo sintetički primeri
 ├── evals/                           # obavezna i zabranjena ponašanja
 └── tests/
