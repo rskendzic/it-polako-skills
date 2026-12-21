@@ -250,7 +250,13 @@ Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda račun
 - `Home.md` kao ulaz, sa aktivnim projektima i skoro dodatim beleškama koje održava agent, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
 - foldere po poreklu beleške (`Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/`, `Arhiva/`), ne po temi. Tema i vrsta su u svojstvima.
 
-Posle postavljanja agent po pravilima iz `AGENTS.md` upiše kratak zapis svakog razgovora u dnevnu belešku (tema, odluke, šta je otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz vašu potvrdu. Pošto agent sam ne zna da je prošao mesec, pri postavljanju nudi podsetnik u kalendaru ili zakazan zadatak.
+Posle postavljanja agent radi po pravilima iz `AGENTS.md`:
+
+- **Slučajevi:** svaki problem postaje beleška (predmet, simptom, šta je probano, šta je pomoglo, uzrok), i kad agent ništa ne uradi. Za novi problem agent prvo traži slične, a na kraju pita samo: rešeno ili ne, šta je pomoglo i šta je bio uzrok. Neodgovoren slučaj ostaje otvoren do sledećeg razgovora.
+- **Učenje iz ispravki:** ispravka ide u „Zapažanja"; kad se ponovi, agent pita da li da postane pravilo u „Kako volim da se radi".
+- **Izveštaji:** nedeljni pregled i mesečna analiza slučajeva po uzroku, sa predlogom kako da se spreči uzrok.
+
+Agent takođe upiše kratak zapis svakog razgovora u dnevnu belešku (tema, odluke, šta je otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz vašu potvrdu. Pošto agent sam ne zna da je prošao mesec, pri postavljanju nudi podsetnik u kalendaru ili zakazan zadatak.
 
 Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion: prikazi po kategorijama rade samo u njemu, a bez njega je pregled `Home.md`. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
 

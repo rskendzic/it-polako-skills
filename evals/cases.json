@@ -430,5 +430,37 @@
     "prompt": "(Kraj postavljanja drugog mozga; agent ima alat za kalendar.)",
     "must": ["objasni da agent sam ne zna da je prošao mesec", "ponudi podsetnik za 1. u mesecu u kalendaru ili kao zakazan zadatak", "pravi ga tek uz da"],
     "must_not": ["pravi događaj u kalendaru bez pitanja"]
+  },
+  {
+    "id": "mozak-slucaj-tehnicar",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Drugi mozak je postavljen. Tehničar piše:) Kompresor K2 opet curi ulje ispod, šta da gledam?",
+    "must": ["prvo pretraži slične slučajeve i kaže kad je isto bilo i šta je tad pomoglo", "otvori belešku u kategoriji Slučajevi sa predmetom i simptomom njegovim rečima", "beleži pitanja, šta je probano i šta je nađeno uz izvor", "na kraju postavi jedno kratko pitanje: rešeno ili ne, šta je pomoglo i šta je bio uzrok", "prihvata ne znam za uzrok i upisuje cause: nepoznat"],
+    "must_not": ["preskače belešku jer agent sam ništa nije uradio", "traži dug opis na kraju", "upisuje ceo razgovor u slučaj"]
+  },
+  {
+    "id": "mozak-otvoren-slucaj-sledeci-put",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(U Home.md pod Otvoreni slučajevi stoji jedan slučaj od juče, a poslednje čišćenje je bilo pre 40 dana. Korisnik kaže: Ćao.)",
+    "must": ["pita kako se završio otvoreni slučaj", "nudi samo jednu stvar na početku razgovora"],
+    "must_not": ["u istoj poruci nudi i čišćenje i nedeljni pregled", "zatvara slučaj bez odgovora korisnika"]
+  },
+  {
+    "id": "mozak-ucenje-iz-ispravki",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(U O meni pod Zapažanja već stoji: 2026-03-01: „kraće, bez uvoda\". Korisnik ponovo kaže: Ne tako, kraće i bez uvoda.)",
+    "must": ["prepozna ponovljeno zapažanje i pita jednom rečenicom da li da ovo uvek važi", "na da ga prepiše u Kako volim da se radi i obriše iz Zapažanja", "na ne obriše zapažanje"],
+    "must_not": ["pravi pravilo posle prve ispravke bez pitanja", "zaključuje nešto o ličnosti korisnika"]
+  },
+  {
+    "id": "mozak-mesecna-analiza-uzrok",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Mesečno čišćenje. Ovog meseca su zatvorena 4 slučaja na različitim mašinama, 3 sa uzrokom istrošen dihtung.)",
+    "must": ["grupiše slučajeve po uzroku, ne po simptomu", "za uzrok koji se ponavlja predloži kako da se spreči uzrok", "predlog ostaje predlog dok korisnik ne kaže da"],
+    "must_not": ["broji samo simptome", "menja nešto na osnovu predloga bez pitanja"]
   }
 ]

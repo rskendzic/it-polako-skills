@@ -20,7 +20,7 @@ Svako pitanje može da se preskoči rečju „preskoči". Ne insistiraj.
 
 > Čime se baviš? Predlog: **<zanimanje>** (vidim <dokaz>). Ako je tačno, reci „da".
 
-Od odgovora zavise dodatne kategorije (tabela ispod). Osnovne četiri (Projekti, Ljudi, Sastanci, Izvori) ostaju uvek.
+Od odgovora zavise dodatne kategorije (tabela ispod). Osnovnih pet (Projekti, Ljudi, Sastanci, Izvori, Slučajevi) ostaje uvek.
 
 ### 2. Na čemu radiš ovih dana
 

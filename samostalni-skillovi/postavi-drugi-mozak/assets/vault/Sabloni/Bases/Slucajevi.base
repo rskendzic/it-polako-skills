@@ -1,0 +1,46 @@
+filters:
+  and:
+    - categories.contains(link("Slučajevi"))
+    - '!file.inFolder("Sabloni")'
+properties:
+  file.name:
+    displayName: Slučaj
+  note.subject:
+    displayName: Predmet
+  note.status:
+    displayName: Status
+  note.cause:
+    displayName: Uzrok
+  note.created:
+    displayName: Otvoren
+views:
+  - type: table
+    name: Slučajevi
+    order:
+      - file.name
+      - subject
+      - status
+      - cause
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Otvoreni
+    filters:
+      and:
+        - status == "otvoren"
+    order:
+      - file.name
+      - subject
+      - created
+  - type: table
+    name: Predmet
+    filters:
+      and:
+        - list(subject).contains(this)
+    order:
+      - file.name
+      - status
+      - cause
+      - created

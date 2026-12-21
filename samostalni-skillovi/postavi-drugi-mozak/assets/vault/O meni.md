@@ -21,4 +21,10 @@ Ovu belešku agent čita pre svakog posla. Piši je ti, ili potvrdi šta agent p
 
 ## Kako volim da se radi
 
+<!-- Pravila koja je vlasnik potvrdio. Agent ih primenjuje uvek. -->
 - 
+
+## Zapažanja
+
+<!-- Agent ovde upisuje vlasnikove ispravke sa datumom. Kad se ista ponovi, pita da li da postane pravilo. -->
+- još nema

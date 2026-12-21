@@ -33,7 +33,7 @@ Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
 ├── Reference/         stvari iz sveta: knjige, filmovi, mesta, firme
 ├── Isecci/            tuđi tekstovi sačuvani sa interneta
 ├── Dnevne/            dnevne beleške, ime YYYY-MM-DD.md
-├── Kategorije/        po jedna beleška za svaku kategoriju (Projekti, Ljudi…)
+├── Kategorije/        po jedna beleška za svaku kategoriju (Projekti, Ljudi, Slučajevi…)
 ├── Sabloni/           šabloni beleški (+ Sabloni/Bases za Obsidian prikaze)
 ├── Prilozi/           slike, PDF-ovi i ostali fajlovi
 ├── Arhiva/            ono što mesečno čišćenje skloni (ne briše)
@@ -54,8 +54,20 @@ Ovo je prilagođeni kepano model. Kepano u ličnom vaultu drži kategorije u kor
 ### Svaki agent, sa Obsidian-om ili bez njega
 
 - **Pravila za agenta su na jednom mestu**, u `AGENTS.md`. Codex, Cursor i Antigravity ga čitaju sami. `CLAUDE.md` i `GEMINI.md` samo upućuju na njega, jer Claude Code i Gemini CLI podrazumevano traže svoj fajl. Pravila ne kopiraj u njih, da se ne raziđu.
-- **Obsidian je dodatak.** Prikazi u `Kategorije/` (Obsidian Bases) rade samo u Obsidian-u. Bez njega pregled je `Home.md`: delove „Aktivni projekti" i „Skoro dodato" održava agent, a na „osveži Home" ih ponovo sastavi iz svojstava beležaka.
+- **Obsidian je dodatak.** Prikazi u `Kategorije/` (Obsidian Bases) rade samo u Obsidian-u. Bez njega pregled je `Home.md`: delove „Aktivni projekti", „Otvoreni slučajevi" i „Skoro dodato" održava agent, a na „osveži Home" ih ponovo sastavi iz svojstava beležaka.
 - **Agent u browseru** (Gemini, ChatGPT i slični uz Drive ili OneDrive) može da čita beleške, ali ne vodi folder. Za pisanje i održavanje treba agent na računaru.
+
+### Šta agent radi posle postavljanja
+
+Skill samo postavlja folder. Ono što agent radi svaki dan piše u `AGENTS.md` u vaultu, jer posle postavljanja skill možda nije ni instaliran. Ukratko:
+
+- **Slučajevi.** Svaki problem (kvar, greška, „ne znam kako") postaje beleška u kategoriji Slučajevi, i kad agent ništa ne uradi. Pre toga agent traži slične slučajeve. Na kraju pita jedno kratko pitanje: rešeno ili ne, šta je pomoglo, šta je bio uzrok. Bez odgovora slučaj ostaje otvoren i agent pita za njega sledeći put.
+- **Učenje iz ispravki.** Ispravka ide u „Zapažanja" u `O meni.md`. Kad se ista ponovi, agent pita „Hoćeš li ovo uvek?", i na „da" ona postaje pravilo u „Kako volim da se radi".
+- **Zapis razgovora** u dnevnoj belešci, jedan red, ne transkript.
+- **Izveštaji.** Nedeljni pregled; mesečna analiza grupiše slučajeve po uzroku i predlaže kako da se spreči uzrok, ne samo leči posledica. Ide uz mesečno čišćenje u `Arhiva/`.
+- **Najviše jedan predlog na početku razgovora:** otvoren slučaj, pa čišćenje, pa nedeljni pregled. Agent sam ne zna da je prošlo vreme; vidi datume u `Home.md` tek kad ga čovek pozove.
+
+Polje `cause` (uzrok) je ono što analizu čini korisnom: bez njega bi se brojali simptomi. Zato agent isti uzrok uvek piše istim rečima.
 
 ## Postupak
 
@@ -146,8 +158,8 @@ Kratko, ovim redom:
 2. **Kako da ti se obraća:** „zapiši…", „nađi šta sam pisao o…", „napravi belešku o sastanku sa…". Agent pre posla čita `AGENTS.md`.
 3. **Duplikati kod sukoba.** Kad se ista beleška menja na dva uređaja pre nego što se sinhronizuju, servis čuva obe verzije pod dva imena. To nije kvar. Agent ih prijavi i spoji tek uz njegovo da.
 4. **Istorija verzija** za njegov servis, jednom rečenicom (`references/sinhronizacija.md`). Za iCloud i lokalno reci otvoreno da istorije verzija nema i ponudi Time Machine (Mac) ili File History (Windows), ili Obsidian-ov dodatak „File recovery".
-5. **Zapis i čišćenje.** Agent posle svakog razgovora upiše kratak zapis u dnevnu belešku (tema, odluke, otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz posebno „da". Pravila su u `AGENTS.md`.
-6. **Podsetnik za čišćenje.** Agent sam ne zna da je prošao mesec; vidi to tek kad ga čovek pozove i pogleda datum u `Home.md`. Zato ponudi podsetnik za 1. u mesecu: događaj u njegovom kalendaru ili zakazan zadatak u agentu, ako tvoj alat to ima. Pravi ga tek uz njegovo „da"; ako alata nema, reci mu da ga upiše sam, jednom rečenicom: „Podsetnik 1. u mesecu: reci agentu ‚očisti vault'".
+5. **Šta agent radi sam.** Svaki problem zapiše kao slučaj i na kraju pita samo „rešeno ili ne, šta je pomoglo, šta je bio uzrok". Kad ga ispraviš dvaput isto, pita da li da to postane pravilo. Posle razgovora upiše kratak zapis u dnevnu belešku, ne ceo transkript. Jednom mesečno predloži čišćenje u `Arhiva/` i analizu problema koji se ponavljaju; briše samo uz posebno „da". Pravila su u `AGENTS.md`.
+6. **Podsetnik za čišćenje.** Agent sam ne zna da je prošao mesec; vidi to tek kad ga čovek pozove i pogleda datum u `Home.md`. Zato ponudi podsetnik za 1. u mesecu (i, ako želi, nedeljni za petak): događaj u njegovom kalendaru ili zakazan zadatak u agentu, ako tvoj alat to ima. Pravi ga tek uz njegovo „da"; ako alata nema, reci mu da ga upiše sam, jednom rečenicom: „Podsetnik 1. u mesecu: reci agentu ‚očisti vault'".
 7. **Navika:** jednom nedeljno pogleda `Home.md` (aktivni projekti i skoro dodato) i nove beleške koje je agent napravio, i ispravi ono što ne valja. Agent radi u njegovo ime, ali beleške su njegove.
 8. **Šta ne ide u beleške:** lozinke, brojevi kartica i računa, JMBG, kodovi. Folder je u oblaku.
 
