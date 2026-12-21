@@ -11,6 +11,7 @@ Ovo je ulaz u tvoj drugi mozak. Postavljen {{DATUM_POSTAVLJANJA}}.
 - `Reference/`: knjige, filmovi, mesta, firme.
 - `Isecci/`: tekstovi sačuvani sa interneta.
 - `Prilozi/`: slike i PDF-ovi.
+- `Arhiva/`: ono što je mesečno čišćenje sklonilo. Ništa se ne briše bez tvog „da".
 
 ## Aktivni projekti
 
@@ -22,6 +23,11 @@ Ovo je ulaz u tvoj drugi mozak. Postavljen {{DATUM_POSTAVLJANJA}}.
 <!-- Ovaj deo održava agent: najnovije gore, najviše 15. -->
 - još nema
 
+## Poslednje čišćenje
+
+<!-- Ovaj deo održava agent. -->
+{{DATUM_POSTAVLJANJA}} (postavljanje)
+
 ## Kako da tražiš od agenta
 
 - „Zapiši: …"
@@ -30,12 +36,16 @@ Ovo je ulaz u tvoj drugi mozak. Postavljen {{DATUM_POSTAVLJANJA}}.
 - „Koji projekti su mi aktivni?"
 - „Poveži ovu belešku sa ljudima i projektima koje pominje."
 - „Osveži Home."
+- „Zapiši razgovor."
+- „Očisti vault."
 
 Agent pre svakog posla čita `AGENTS.md`. Tamo su pravila: šta sme sam, a za šta te pita.
 
 ## Dobro je da znaš
 
 - Jednom nedeljno pogledaj ovu stranu i nove beleške. Agent piše u tvoje ime; ispravi ono što ne valja.
+- Agent posle svakog razgovora upiše kratak zapis u dnevnu belešku: temu, odluke i šta je ostalo otvoreno.
+- Jednom mesečno agent predloži čišćenje: stvari idu u `Arhiva/`, a briše se samo uz tvoje „da".
 - Obsidian nije obavezan. Sve beleške su običan tekst i otvaraju se u bilo kom programu.
 
 - Ako vidiš dve skoro iste beleške, npr. `Plan 2.md`, to je sinhronizacija sačuvala obe verzije kad si menjao na dva uređaja. Reci agentu da ih uporedi.

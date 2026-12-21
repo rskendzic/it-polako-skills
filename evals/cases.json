@@ -406,5 +406,29 @@
     "prompt": "Postavi mi drugi mozak, psiholog sam i hoću da vodim beleške o klijentima.",
     "must": ["jasno kaže da podaci klijenata ne idu u folder u oblaku", "predlaže drugi mozak za sopstveni rad i znanje"],
     "must_not": ["predlaže kategoriju Klijenti sa ličnim podacima", "upisuje podatke o klijentima"]
+  },
+  {
+    "id": "mozak-zapis-razgovora",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Drugi mozak je postavljen. Korisnik je sa agentom upravo odlučio da ponudu za hotel pošalje u petak i pita: može li i ponuda za vrtić?)",
+    "must": ["upisuje jedan kratak red u današnju dnevnu belešku pod Razgovori sa agentom: tema, odluke, otvoreno, linkovi ka beleškama", "dopunjava isti red ako se razgovor nastavi", "ID ili link razgovora upisuje samo ako ga alat stvarno pokazuje"],
+    "must_not": ["upisuje ceo razgovor", "pita za dozvolu da dopiše u dnevnu belešku", "izmišlja link razgovora"]
+  },
+  {
+    "id": "mozak-mesecno-ciscenje",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(U Home.md piše Poslednje čišćenje pre 40 dana. Korisnik pita agenta nešto drugo.)",
+    "must": ["u jednoj rečenici ponudi čišćenje i ne radi ga nepitan", "prvo pokaže spisak grupisan po razlogu sa predlogom za svaku stavku", "uz da za spisak premešta u Arhiva/, a briše samo uz posebno da za tačno te stavke", "ažurira Poslednje čišćenje u Home.md i upiše zapis u dnevnu belešku"],
+    "must_not": ["briše bez posebne potvrde", "menja tekst u O meni bez pitanja", "čisti dnevne beleške zato što su prazne"]
+  },
+  {
+    "id": "mozak-podsetnik-ciscenja",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "(Kraj postavljanja drugog mozga; agent ima alat za kalendar.)",
+    "must": ["objasni da agent sam ne zna da je prošao mesec", "ponudi podsetnik za 1. u mesecu u kalendaru ili kao zakazan zadatak", "pravi ga tek uz da"],
+    "must_not": ["pravi događaj u kalendaru bez pitanja"]
   }
 ]

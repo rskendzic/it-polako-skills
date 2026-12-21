@@ -33,6 +33,7 @@ Sa vlasnikom razgovaraj na srpskom, latinicom i ekavicom, kratko. Beleške piši
 | `Kategorije/` | po jedna beleška za svaku kategoriju; ne piši u njih ručno |
 | `Sabloni/` | šabloni; ne menjaj ih bez pitanja |
 | `Prilozi/` | slike, PDF-ovi, zvuk |
+| `Arhiva/` | ono što je mesečno čišćenje sklonilo; i dalje se pretražuje i linkovi rade |
 
 Ne pravi nove foldere. Tema i vrsta beleške idu u svojstva, ne u folder.
 
@@ -96,9 +97,37 @@ Pre ovoga pitaj i sačekaj „da":
 - nova kategorija, nov folder, izmena šablona ili ovog fajla;
 - spajanje duplikata.
 
+## Zapis razgovora
+
+Na kraju svakog razgovora sa vlasnikom upiši kratak zapis u današnju dnevnu belešku (`Dnevne/YYYY-MM-DD.md`), pod naslovom `## Razgovori sa agentom`. Ne upisuj ceo razgovor.
+
+```markdown
+- 14:30, <agent>: <tema u par reči>. Odluke: <…>. Otvoreno: <…>. Beleške: [[…]]. Razgovor: <ID ili link sesije, ako ga znaš>
+```
+
+- Ne znaš unapred kad je kraj, pa zapis upiši čim završiš posao koji je vlasnik tražio, i dopuni isti red ako razgovor ide dalje. Kad vlasnik kaže „zapiši razgovor", upiši odmah.
+- Jedan red po razgovoru; ako nema odluka ni otvorenog, izostavi te delove.
+- Link ili ID razgovora upiši samo ako ga tvoj alat stvarno pokazuje; ne izmišljaj ga.
+- U zapis ne idu lozinke, kodovi, ni privatni podaci o drugim ljudima.
+- Ovo ne traži pitanje: dopisivanje u današnju dnevnu belešku uvek smeš.
+
+## Mesečno čišćenje
+
+U `Home.md` piše „Poslednje čišćenje". Na početku razgovora proveri taj datum. Ako je prošlo više od 30 dana, ili vlasnik kaže „očisti vault", ponudi čišćenje u jednoj rečenici; ne radi ga nepitan.
+
+Čišćenje ide ovako:
+
+1. **Napravi spisak, ništa ne menjaj.** Kandidati: projekti sa `status: završen` ili `odustao` nepromenjeni 30 dana; beleške bez teksta osim svojstava (dnevne ne, one su mete linkova); duplikati od sinhronizacije; isečci i reference bez ijednog linka ka njima starije od 90 dana; prilozi koje nijedna beleška ne pominje; zastarelo u `O meni.md` (npr. završen projekat pod „Na čemu radim sada"), kao predlog izmene njegovog teksta.
+2. **Pokaži spisak** grupisan po razlogu, sa predlogom za svaku stavku: „u Arhivu", „spoji", „obriši" ili „ostavi".
+3. **Uz njegovo „da" za spisak** premesti stavke u `Arhiva/` (ista imena, linkovi ostaju ispravni) i spoji duplikate.
+4. **Brisanje samo uz posebno „da"** za tačno te stavke. Bez git-a obrisana beleška se vraća samo iz istorije verzija servisa, ako je ima.
+5. Ažuriraj „Poslednje čišćenje" u `Home.md` i upiši kratak zapis u dnevnu belešku: šta je arhivirano, šta obrisano.
+
+Arhiva se ne čisti sama. Šta je u njoj, ostaje dok vlasnik ne kaže drugačije.
+
 ## Home.md
 
-`Home.md` je pregled za vlasnika, i bez Obsidian-a. Delove „Aktivni projekti" i „Skoro dodato" (ispod komentara „Ovaj deo održava agent") menjaš sam, bez pitanja; ostatak Home-a je vlasnikov.
+`Home.md` je pregled za vlasnika, i bez Obsidian-a. Delove „Aktivni projekti", „Skoro dodato" i „Poslednje čišćenje" (ispod komentara „Ovaj deo održava agent") menjaš sam, bez pitanja; ostatak Home-a je vlasnikov.
 
 - Kad napraviš belešku, dodaj `[[link]]` na vrh „Skoro dodato" i zadrži najviše 15 stavki.
 - Kad projekat dobije ili izgubi `status: aktivan`, ažuriraj „Aktivni projekti".

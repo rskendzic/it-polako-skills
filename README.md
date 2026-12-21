@@ -248,7 +248,9 @@ Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda račun
 
 - `AGENTS.md` sa pravilima za svakog agenta: gde šta ide, imena beleški, svojstva, linkovi, pretraga i šta sme sam, a za šta pita. `CLAUDE.md` i `GEMINI.md` samo upućuju na njega, pa Claude Code, Codex, Cursor, Gemini CLI i Antigravity čitaju ista pravila;
 - `Home.md` kao ulaz, sa aktivnim projektima i skoro dodatim beleškama koje održava agent, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
-- foldere po poreklu beleške (`Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/`), ne po temi. Tema i vrsta su u svojstvima.
+- foldere po poreklu beleške (`Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/`, `Arhiva/`), ne po temi. Tema i vrsta su u svojstvima.
+
+Posle postavljanja agent po pravilima iz `AGENTS.md` upiše kratak zapis svakog razgovora u dnevnu belešku (tema, odluke, šta je otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz vašu potvrdu. Pošto agent sam ne zna da je prošao mesec, pri postavljanju nudi podsetnik u kalendaru ili zakazan zadatak.
 
 Sinhronizaciju birate vi. Predlog zavisi od telefona i onoga što već imate: iCloud za iPhone, lični OneDrive, Google Drive ili lokalno. Agent proverava da je folder dostupan bez interneta i objašnjava istoriju verzija i duplikate kod sukoba. Obsidian je opcion: prikazi po kategorijama rade samo u njemu, a bez njega je pregled `Home.md`. Nema git-a, baze ni vektorske pretrage, i ništa postojeće se ne prepisuje.
 

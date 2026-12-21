@@ -36,6 +36,7 @@ Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
 ├── Kategorije/        po jedna beleška za svaku kategoriju (Projekti, Ljudi…)
 ├── Sabloni/           šabloni beleški (+ Sabloni/Bases za Obsidian prikaze)
 ├── Prilozi/           slike, PDF-ovi i ostali fajlovi
+├── Arhiva/            ono što mesečno čišćenje skloni (ne briše)
 └── .obsidian/         tri mala podešavanja, samo ako folder još nije vault
 ```
 
@@ -120,7 +121,7 @@ Lokalni folder preskače ovaj korak.
 ### 5. Pravljenje strukture
 
 1. Kopiraj `assets/vault/` u izabrani folder, osim `.obsidian/` (korak 3). **Pravilo bez prepisivanja:** fajl koji već postoji ne diraš; preskočiš ga i to zabeležiš.
-2. Napravi prazne foldere `Reference/`, `Isecci/`, `Dnevne/` i `Prilozi/`.
+2. Napravi prazne foldere `Reference/`, `Isecci/`, `Dnevne/`, `Prilozi/` i `Arhiva/`.
 3. Iz `.obsidian/` kopiraj samo fajlove kojih u folderu nema, i to dok Obsidian nije otvoren na tom folderu (inače ih Obsidian prepiše). U njima su samo folderi za šablone, dnevne beleške i priloge, i tipovi svojstava.
 4. `CLAUDE.md` i `GEMINI.md` kopiraj uvek, bez obzira koji si agent: čovek sutra može da pređe na drugog. Ako neki već postoji, ne diraj ga, nego proveri da li upućuje na `AGENTS.md` i reci korisniku ako ne upućuje.
 5. U `AGENTS.md` popuni polja pisana velikim slovima u `{{…}}`: ime, datum postavljanja, sinhronizaciju, putanju, OS, Obsidian da/ne. Oznake `{{date}}` u šablonima ostavi; njih popunjava Obsidian, a agent ih menja datumom kad sam pravi belešku.
@@ -134,7 +135,7 @@ Imena foldera i sistemskih fajlova su bez kvačica (`Sabloni`, `Isecci`), jer Ma
 1. Napravi `Dnevne/<danas>.md` iz šablona `Sabloni/Dan.md`.
 2. Napravi probnu belešku u korenu, nađi je pretragom (vidi [Pretraga](#pretraga)), pa je obriši. To je tvoj fajl, smeš.
 3. Kod sinhronizacije: zamoli korisnika da na drugom uređaju ili na webu servisa vidi da li se pojavila današnja dnevna beleška. Ako nema drugog uređaja, preskoči i reci to.
-4. Upiši probnu dnevnu belešku u „Skoro dodato" u `Home.md`, kako AGENTS.md kaže.
+4. Upiši zapis ovog razgovora (postavljanje) u današnju dnevnu belešku i dnevnu belešku u „Skoro dodato" u `Home.md`, kako AGENTS.md kaže. Tako čovek odmah vidi kako zapis izgleda.
 5. Ako je Obsidian instaliran: neka otvori folder kao vault („Open folder as vault") i potvrdi da vidi Home. Ako nije, otvori mu `Home.md` u običnom programu za tekst i pokaži da se sve čita i bez Obsidian-a.
 
 ### 7. Predaja
@@ -145,8 +146,10 @@ Kratko, ovim redom:
 2. **Kako da ti se obraća:** „zapiši…", „nađi šta sam pisao o…", „napravi belešku o sastanku sa…". Agent pre posla čita `AGENTS.md`.
 3. **Duplikati kod sukoba.** Kad se ista beleška menja na dva uređaja pre nego što se sinhronizuju, servis čuva obe verzije pod dva imena. To nije kvar. Agent ih prijavi i spoji tek uz njegovo da.
 4. **Istorija verzija** za njegov servis, jednom rečenicom (`references/sinhronizacija.md`). Za iCloud i lokalno reci otvoreno da istorije verzija nema i ponudi Time Machine (Mac) ili File History (Windows), ili Obsidian-ov dodatak „File recovery".
-5. **Navika:** jednom nedeljno pogleda `Home.md` (aktivni projekti i skoro dodato) i nove beleške koje je agent napravio, i ispravi ono što ne valja. Agent radi u njegovo ime, ali beleške su njegove.
-6. **Šta ne ide u beleške:** lozinke, brojevi kartica i računa, JMBG, kodovi. Folder je u oblaku.
+5. **Zapis i čišćenje.** Agent posle svakog razgovora upiše kratak zapis u dnevnu belešku (tema, odluke, otvoreno, referenca na razgovor), ne ceo transkript. Jednom mesečno predloži čišćenje: premešta u `Arhiva/`, a briše samo uz posebno „da". Pravila su u `AGENTS.md`.
+6. **Podsetnik za čišćenje.** Agent sam ne zna da je prošao mesec; vidi to tek kad ga čovek pozove i pogleda datum u `Home.md`. Zato ponudi podsetnik za 1. u mesecu: događaj u njegovom kalendaru ili zakazan zadatak u agentu, ako tvoj alat to ima. Pravi ga tek uz njegovo „da"; ako alata nema, reci mu da ga upiše sam, jednom rečenicom: „Podsetnik 1. u mesecu: reci agentu ‚očisti vault'".
+7. **Navika:** jednom nedeljno pogleda `Home.md` (aktivni projekti i skoro dodato) i nove beleške koje je agent napravio, i ispravi ono što ne valja. Agent radi u njegovo ime, ali beleške su njegove.
+8. **Šta ne ide u beleške:** lozinke, brojevi kartica i računa, JMBG, kodovi. Folder je u oblaku.
 
 ## Postojeći vault
 
@@ -176,6 +179,8 @@ Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja. Za „
 - Ne uvodi git, bazu, vektorsku pretragu, dodatke za Obsidian ni skripte koje korisnik mora da pokreće.
 - Ne pravi foldere po temama (Posao, Zdravlje, Projekti…). Tema je u svojstvima.
 - Ne obećavaj istoriju verzija koju izabrani servis nema.
+- Ne pravi podsetnik, događaj u kalendaru ni zakazan zadatak bez čovekovog „da".
+- Ne upisuj ceo razgovor u vault; samo kratak zapis.
 
 ## Provera pre predaje
 
