@@ -28,6 +28,7 @@ Korisnik nije programer. Ti izvršavaš komande; on ne mora da otvara terminal.
 ├── CLAUDE.md          upućuje na AGENTS.md (Claude Code)
 ├── GEMINI.md          upućuje na AGENTS.md (Gemini CLI)
 ├── Home.md            ulaz: šta je gde, aktivni projekti, skoro dodato
+├── O meni.md          ko je vlasnik i na čemu radi; agent je čita prvu
 ├── <beleške>.md       sve što korisnik sam piše ide u koren
 ├── Reference/         stvari iz sveta: knjige, filmovi, mesta, firme
 ├── Isecci/            tuđi tekstovi sačuvani sa interneta
@@ -69,13 +70,25 @@ Ako nađeš postojeći vault, idi na [Postojeći vault](#postojeći-vault) i ne 
 
 ### 2. Pitanja
 
-Najviše pet pitanja, ovim redom, svako sa predlogom iz izviđanja. Preskoči pitanje na koje već znaš odgovor.
+Dva kratka dela, jedno pitanje po poruci. **Svako pitanje ima predložen odgovor**, izveden iz izviđanja i onoga što je čovek rekao, da on najčešće samo kaže „da" ili ispravi jednu reč. Uz predlog reci u pola rečenice odakle ti. Predlog nije odgovor: ništa ne upisuješ dok ga čovek ne potvrdi ili ispravi. Preskoči pitanje na koje već znaš odgovor, i dozvoli „preskoči".
 
-1. **Kako da te zovem?** Ide u AGENTS.md.
-2. **Telefon.** „Hoćeš li beleške da otvaraš i na telefonu? Koji telefon?" Ovo menja izbor sinhronizacije, pa ide pre nje.
-3. **Gde da sinhronizujem.** Predlog po pravilu iz [Izbor sinhronizacije](#izbor-sinhronizacije). Navedi šta si video na računaru i zašto predlažeš baš to, u jednoj rečenici.
-4. **Ime foldera.** Predlog: `Drugi mozak`.
-5. **Obsidian.** „Hoćeš li Obsidian kao prozor na beleške? Nije obavezan." Ako kaže da, a nije instaliran, uputi ga na obsidian.md; instalaciju radi on.
+**O tebi** (startni kontekst za agenta; detalji, predlozi i primeri u `references/uvodni-razgovor.md`, pročitaj ga pre prvog pitanja):
+
+1. **Kako da te zovem?** Predlog: ime sa naloga na računaru.
+2. **Čime se baviš?** Od toga zavise najviše dve dodatne kategorije.
+3. **Na čemu radiš ovih dana?** 2 do 3 stvari postaju prve beleške u Projektima.
+4. **Sa kim najčešće radiš?** Imena postaju prve beleške u Ljudima.
+5. **Šta ne smem da diram ili čitam?** Ide u AGENTS.md kao pravilo.
+
+Ne pravi upitnik. Ono što čovek ne zna ili preskoči, agent dopunjava kasnije, usput.
+
+**Tehnika:**
+
+6. **Telefon.** „Hoćeš li beleške da otvaraš i na telefonu? Koji telefon?" Ovo menja izbor sinhronizacije, pa ide pre nje.
+7. **Gde da sinhronizujem.** Predlog po pravilu iz [Izbor sinhronizacije](#izbor-sinhronizacije). Navedi šta si video na računaru i zašto predlažeš baš to.
+8. **Obsidian.** „Hoćeš li Obsidian kao prozor na beleške? Nije obavezan." Ako kaže da, a nije instaliran, uputi ga na obsidian.md; instalaciju radi on.
+
+Ime foldera ne pitaj: koristi `Drugi mozak` i reci da može da ga preimenuje pre prvog korišćenja.
 
 ### 3. Izbor sinhronizacije
 
@@ -111,7 +124,8 @@ Lokalni folder preskače ovaj korak.
 3. Iz `.obsidian/` kopiraj samo fajlove kojih u folderu nema, i to dok Obsidian nije otvoren na tom folderu (inače ih Obsidian prepiše). U njima su samo folderi za šablone, dnevne beleške i priloge, i tipovi svojstava.
 4. `CLAUDE.md` i `GEMINI.md` kopiraj uvek, bez obzira koji si agent: čovek sutra može da pređe na drugog. Ako neki već postoji, ne diraj ga, nego proveri da li upućuje na `AGENTS.md` i reci korisniku ako ne upućuje.
 5. U `AGENTS.md` popuni polja pisana velikim slovima u `{{…}}`: ime, datum postavljanja, sinhronizaciju, putanju, OS, Obsidian da/ne. Oznake `{{date}}` u šablonima ostavi; njih popunjava Obsidian, a agent ih menja datumom kad sam pravi belešku.
-6. U `Home.md` upiši datum postavljanja.
+6. U `Home.md` i `O meni.md` upiši datum postavljanja.
+7. **Iz odgovora o tebi:** popuni `O meni.md` potvrđenim odgovorima, njegovim rečima (nepotvrđeno ostaje „još nije rečeno"). Napravi potvrđene dodatne kategorije po `references/uvodni-razgovor.md`. Za svaki potvrđeni posao napravi belešku iz šablona Projekat (`status: aktivan`) i upiši je u „Aktivni projekti" u `Home.md`. Za svaku potvrđenu osobu napravi belešku iz šablona Osoba, samo sa imenom i ulogom. Zabrane upiši u „Zabrane vlasnika" u `AGENTS.md`.
 
 Imena foldera i sistemskih fajlova su bez kvačica (`Sabloni`, `Isecci`), jer Mac i Windows različito zapisuju š, č, ž u imenima fajlova i sinhronizacija ume od toga da napravi duplikat. Imena beleški smeju da imaju kvačice.
 
@@ -166,7 +180,8 @@ Isto uputstvo je u `AGENTS.md`, da ga ima svaki agent posle postavljanja. Za „
 ## Provera pre predaje
 
 - Struktura postoji i nijedan postojeći fajl nije prepisan.
-- `AGENTS.md` i `Home.md` nemaju nepopunjeno polje velikim slovima u `{{…}}`.
+- `AGENTS.md`, `Home.md` i `O meni.md` nemaju nepopunjeno polje velikim slovima u `{{…}}`.
+- Svaki predlog odgovora koji je upisan čovek je potvrdio.
 - `CLAUDE.md` i `GEMINI.md` postoje i upućuju na `AGENTS.md`.
 - Folder je dostupan van mreže ili je korisnik potvrdio da jeste (osim lokalno).
 - Probna beleška je nađena pretragom i obrisana.

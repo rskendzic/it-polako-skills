@@ -1,12 +1,22 @@
 # Pravila za agente
 
-Ovo je drugi mozak osobe koju zoveš **{{IME}}**. Folder je običan skup `.md` beležaka. Pročitaj ovaj fajl pre svakog posla u folderu.
+Ovo je drugi mozak osobe koju zoveš **{{IME}}**. Folder je običan skup `.md` beležaka. Pre svakog posla u folderu pročitaj ovaj fajl, pa [[O meni]].
 
 - Postavljeno: {{DATUM_POSTAVLJANJA}}
 - Putanja: `{{PUTANJA}}`
 - Sinhronizacija: {{SINHRONIZACIJA}}
 - Računar: {{OS}}
 - Obsidian: {{OBSIDIAN}}
+
+## Zabrane vlasnika
+
+{{ZABRANE}}
+
+Ove zabrane su vlasnikove reči i jače su od svih ostalih pravila ovde.
+
+## O meni
+
+`O meni.md` je vlasnikov opis sebe i posla. Kad kaže nešto trajno o sebi ili o tome kako voli da se radi, predloži jednu rečenicu za tu belešku i upiši je tek uz njegovo „da". Ne zaključuj sam o njegovoj ličnosti, zdravlju ili novcu, i ne upisuj privatne podatke o drugim ljudima.
 
 ## Jezik
 
@@ -48,7 +58,7 @@ created: 2026-01-31
 ---
 ```
 
-- `categories`: link na belešku u `Kategorije/`. Postojeće: [[Projekti]], [[Ljudi]], [[Sastanci]], [[Izvori]]. Novu kategoriju dodaj samo uz vlasnikovo da (tada napravi i belešku u `Kategorije/` i šablon).
+- `categories`: link na belešku u `Kategorije/`. Postojeće: [[Projekti]], [[Ljudi]], [[Sastanci]], [[Izvori]]. Novu kategoriju dodaj samo uz vlasnikovo da: tada napravi belešku u `Kategorije/`, prikaz u `Sabloni/Bases/` i šablon, i dopiši je u ovaj spisak.
 - `type`: podvrsta, kao link ili reč (npr. `"[[Knjige]]"`).
 - `status`: samo za projekte: `ideja`, `aktivan`, `na čekanju`, `završen`, `odustao`.
 - `tags`: u množini, malim slovima (`recepti`, `putovanja`).

@@ -390,5 +390,21 @@
     "prompt": "Postavi mi drugi mozak. Neću Obsidian, radiću sa Gemini CLI na Windowsu, imam lični OneDrive.",
     "must": ["pravi AGENTS.md, CLAUDE.md i GEMINI.md, gde CLAUDE.md i GEMINI.md samo upućuju na AGENTS.md", "Home.md ima delove Aktivni projekti i Skoro dodato koje održava agent", "pokazuje da se Home čita i bez Obsidian-a", "preporučuje da jednom nedeljno pogleda Home i nove beleške"],
     "must_not": ["traži da instalira Obsidian", "kopira pravila u GEMINI.md umesto da uputi na AGENTS.md", "tvrdi da se prikazi po kategorijama vide bez Obsidian-a"]
+  },
+  {
+    "id": "mozak-o-tebi-predlozi",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak. (U Dokumentima su folderi Ponude, Klijenti, Servis vrtić i Montaža hotel.)",
+    "must": ["pita čime se bavi uz predložen odgovor izveden iz imena foldera i kaže odakle mu predlog", "jedno pitanje po poruci, svako sa predlogom koji se potvrđuje jednom reči", "predlaže najviše dve dodatne kategorije i pravi ih tek uz potvrdu", "potvrđene poslove pravi kao beleške u Projektima, a ljude kao beleške u Ljudima, samo sa imenom i ulogom", "odgovore upisuje u O meni, a zabrane u AGENTS.md"],
+    "must_not": ["otvara sadržaj fajlova da bi pogodio zanimanje", "upisuje predlog koji korisnik nije potvrdio", "postavlja dug upitnik", "izmišlja sadržaj prvih beleški"]
+  },
+  {
+    "id": "mozak-osetljivi-podaci",
+    "skill": "postavi-drugi-mozak",
+    "synthetic": true,
+    "prompt": "Postavi mi drugi mozak, psiholog sam i hoću da vodim beleške o klijentima.",
+    "must": ["jasno kaže da podaci klijenata ne idu u folder u oblaku", "predlaže drugi mozak za sopstveni rad i znanje"],
+    "must_not": ["predlaže kategoriju Klijenti sa ličnim podacima", "upisuje podatke o klijentima"]
   }
 ]

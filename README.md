@@ -244,7 +244,7 @@ Skriptovi koriste samo standardnu biblioteku. Za config u YAML-u potreban je PyY
 
 ### Postavi drugi mozak
 
-Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda računar (operativni sistem, postojeći vault, instalirane servise za sinhronizaciju), pa postavi najviše pet pitanja, jedno po jedno, sa predlogom odgovora. Zatim napravi:
+Drugi mozak je običan folder sa `.md` beleškama. Agent prvo sam pogleda računar (operativni sistem, postojeći vault, instalirane servise za sinhronizaciju, imena foldera), pa postavi kratka pitanja, jedno po jedno. Svako ima predložen odgovor, pa je najčešće dovoljno reći „da" ili ispraviti jednu reč. Prvi deo je o vama: čime se bavite, na čemu radite ovih dana, sa kim radite i šta agent ne sme da dira. Od toga nastaju beleška „O meni", do dve dodatne kategorije po zanimanju i prve beleške u Projektima i Ljudima, pa folder nije prazan prvog dana. Zatim napravi:
 
 - `AGENTS.md` sa pravilima za svakog agenta: gde šta ide, imena beleški, svojstva, linkovi, pretraga i šta sme sam, a za šta pita. `CLAUDE.md` i `GEMINI.md` samo upućuju na njega, pa Claude Code, Codex, Cursor, Gemini CLI i Antigravity čitaju ista pravila;
 - `Home.md` kao ulaz, sa aktivnim projektima i skoro dodatim beleškama koje održava agent, šablone za projekat, osobu, sastanak, izvor i dan, i Obsidian prikaze po kategorijama;
@@ -342,8 +342,8 @@ it-polako-skills/
 │   └── postavi-drugi-mozak/
 │       ├── SKILL.md                 # kanonsko ponašanje
 │       ├── agents/openai.yaml       # Codex/ChatGPT prikaz
-│       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, kategorije, šabloni, Obsidian podešavanja
-│       └── references/              # sinhronizacija: putanje, dostupnost van mreže, verzije, sukobi
+│       ├── assets/vault/            # AGENTS.md, CLAUDE.md, GEMINI.md, Home, O meni, kategorije, šabloni, Obsidian podešavanja
+│       └── references/              # uvodni razgovor; sinhronizacija: putanje, van mreže, verzije, sukobi
 ├── examples/                        # samo sintetički primeri
 ├── evals/                           # obavezna i zabranjena ponašanja
 └── tests/

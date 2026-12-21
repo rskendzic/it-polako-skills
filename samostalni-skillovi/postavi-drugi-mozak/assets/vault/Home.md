@@ -4,6 +4,7 @@ Ovo je ulaz u tvoj drugi mozak. Postavljen {{DATUM_POSTAVLJANJA}}.
 
 ## Šta je gde
 
+- [[O meni]]: ko si i na čemu radiš. Agent je čita pre svakog posla.
 - Tvoje beleške: u korenu ovog foldera.
 - [[Projekti]], [[Ljudi]], [[Sastanci]], [[Izvori]]: pregledi po kategorijama (vide se u Obsidian-u; bez njega pitaj agenta).
 - `Dnevne/`: po jedna beleška za svaki dan.
